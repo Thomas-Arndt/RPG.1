@@ -10,7 +10,6 @@ func package_choreography():
 	c_custom("close")
 	c_wait(1)
 	c_exit("portal")
-	c_delete("portal")
 
 func custom_actions(action_name, args):
 	match action_name:
