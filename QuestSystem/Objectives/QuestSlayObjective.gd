@@ -3,7 +3,14 @@ class_name QuestSlayObjective
 
 export var amount: int
 export var target_to_slay: PackedScene
-var node = self
+
+var _target_name : String = ""
+
+func _ready():
+	if target_to_slay:
+		var temp = target_to_slay.instance()
+		_target_name = temp.Name.to_lower()
+		temp.queue_free()
 
 func _on_enemy_died(enemy) -> void:
 	var quest = get_parent().get_parent()
@@ -18,14 +25,8 @@ func _on_enemy_died(enemy) -> void:
 			finish()
 
 func get_target_name() -> String:
-	return target_to_slay.instance().Name.to_lower()
+	return _target_name
 
 func as_text() -> String:
-	return(
-		"Banish %s %s%s %s" % 
-		[str(amount), 
-		target_to_slay.instance().Name.to_lower(), 
-		"s" if amount > 1 else "", 
-		"(completed)" if completed else ""]
-	)
+	return "Banish %s %s%s %s" % [str(amount), _target_name, "s" if amount > 1 else "", "(completed)" if completed else ""]
 
