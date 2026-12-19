@@ -1,5 +1,20 @@
 extends Node
 
+var _dirty: Dictionary = {}
+
+func mark_dirty(subsystem: String) -> void:
+	_dirty[subsystem] = true
+
+func flush_all() -> void:
+	var world = get_tree().get_nodes_in_group("World")
+	if not world.empty():
+		world[0].save_scene()
+	Inventory.save_inventory()
+	PlayerStats.save_stats()
+	WorldStats.save_stats()
+	QuestSystem.save_quest_progress()
+	_dirty.clear()
+
 func get_save_path(subsystem_name: String) -> String:
 	return "user://Saves/%s/%s.save" % [WorldStats.save_block, subsystem_name]
 

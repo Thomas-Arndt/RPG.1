@@ -20,7 +20,7 @@ func _on_enemy_died(enemy) -> void:
 			return
 		amount -= 1
 		emit_signal("updated", self)
-		QuestSystem.save_quest_progress()
+		SaveManager.mark_dirty("quest_system")
 		if amount == 0 and not completed:
 			finish()
 

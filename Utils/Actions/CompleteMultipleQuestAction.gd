@@ -60,7 +60,7 @@ func interact() -> void:
 			UI.TextBox.queue_text(main_quest.deliverText, speaker_name)
 			yield(UI.TextBox, "finished")
 			emit_signal("finished")
-			get_tree().get_nodes_in_group("World")[0].save_scene()
+			SaveManager.mark_dirty("scene")
 			if (follow_up_quest != null):
 				emit_signal("has_follow_up_quest", follow_up_quest, speaker_name)
 

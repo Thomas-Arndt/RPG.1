@@ -21,7 +21,7 @@ func _on_item_fabricated(item) -> void:
 			return
 		amount -= 1
 		emit_signal("updated", self)
-		QuestSystem.save_quest_progress()
+		SaveManager.mark_dirty("quest_system")
 		if amount == 0 and not completed:
 			finish()
 

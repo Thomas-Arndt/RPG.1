@@ -547,8 +547,8 @@ func close_portal():
 # --- Lifecycle ---
 
 func cut_scene_finished():
-	get_tree().get_nodes_in_group("World")[0].save_scene()
-	QuestSystem.save_quest_progress()
+	SaveManager.mark_dirty("scene")
+	SaveManager.mark_dirty("quest_system")
 	emit_signal("finished")
 
 func release_player():

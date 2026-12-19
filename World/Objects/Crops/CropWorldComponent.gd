@@ -48,7 +48,7 @@ func progress_growth():
 		stages.FRUIT:
 			current_stage = stages.RIPE
 	set_growth_stage(current_stage)
-	get_tree().get_nodes_in_group("World")[0].save_scene()
+	SaveManager.mark_dirty("scene")
 	timer.start(growth_stage_time)
 
 func set_growth_stage(stage):
@@ -103,7 +103,7 @@ func _on_Timer_timeout():
 func _on_interaction_finished(node):
 	if current_stage == stages.RIPE:
 		sow_seeds()
-		get_tree().get_nodes_in_group("World")[0].save_scene()
+		SaveManager.mark_dirty("scene")
 	
 func set_harvest_item():
 	action.set_harvest_item(crop)

@@ -33,6 +33,7 @@ func set_health(value):
 func change_health(value):
 	health += value
 	health = clamp(health, 0, max_health)
+	SaveManager.mark_dirty("player_stats")
 	emit_signal("health_changed", health)
 	if health <= 0:
 		emit_signal("no_health")
@@ -48,6 +49,7 @@ func set_experience(value):
 func change_experience(value):
 	experience += value
 	calculate_player_level()
+	SaveManager.mark_dirty("player_stats")
 	emit_signal("experience_changed", experience)
 
 func set_player_level(value):

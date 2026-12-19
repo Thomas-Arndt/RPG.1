@@ -14,7 +14,7 @@ func _ready():
 func remove_node(transmitted_code):
 	if (transmitted_code == signal_code):
 		triggered = true
-		get_tree().get_nodes_in_group("World")[0].save_scene()
+		SaveManager.mark_dirty("scene")
 		var node_to_remove = get_child(0)
 		if node_to_remove == null:
 			node_to_remove = get_parent()

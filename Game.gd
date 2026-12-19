@@ -17,17 +17,15 @@ func _on_Scene_Link_entered(destination_reference):
 
 func unmount_scene(transition : bool = true):
 	pause_player()
-	PlayerStats.save_stats()
 	if transition:
 		TransitionLayer.scene_out()
 		yield(TransitionLayer, "finished")
 	var menu = get_tree().get_nodes_in_group("Menu")
 	if len(menu) > 0:
 		remove_child(menu[0])
+	SaveManager.flush_all()
 	var origin = get_tree().get_nodes_in_group("World")
 	if len(origin) > 0:
-		origin[0].save_scene()
-		Inventory.save_inventory()
 		remove_child(origin[0])
 		origin[0].queue_free()
 	yield(get_tree(), "idle_frame")
@@ -79,8 +77,6 @@ func spawn_player():
 		player.spawn_player()
 
 func _on_Return_to_main_menu():
-	QuestSystem.save_quest_progress()
-	WorldStats.save_stats()
 	yield(unmount_scene(), "completed")
 	var destination = ResourceLoader.load(default_scene).instance()
 	add_child(destination)

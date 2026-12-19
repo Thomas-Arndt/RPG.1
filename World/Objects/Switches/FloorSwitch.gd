@@ -24,7 +24,7 @@ func _on_Area2D_body_entered(body):
 		sprite.region_rect = Rect2(Vector2(16, 143), rect_size)
 		for code in on_signal_codes:
 			SignalBus.emit_signal("floor_switch", code, state)
-		get_tree().get_nodes_in_group("World")[0].save_scene()
+		SaveManager.mark_dirty("scene")
 
 
 func _on_Area2D_body_exited(body):

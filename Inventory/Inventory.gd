@@ -27,34 +27,34 @@ func _ready():
 
 func set_gold(value):
 	gold = value
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("gold_changed", value)
 
 func change_gold(value):
 	gold += value
 	gold = clamp(gold, 0, max_gold)
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("gold_changed", value)
-	
+
 func set_max_gold(value):
 	max_gold = value
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("max_gold_changed", value)
-	
+
 func set_muon_pearls(value):
 	muon_pearls = value
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("muon_pearls_changed", value)
 
 func change_muon_pearls(value):
 	muon_pearls += value
 	muon_pearls = clamp(muon_pearls, 0, max_muon_pearls)
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("muon_pearls_changed", muon_pearls)
 
 func set_max_muon_pearls(value):
 	max_muon_pearls = value
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	emit_signal("max_muon_pearls_changed", value)
 
 func pick_up_item(item, quantity = 1, index = null):
@@ -67,13 +67,13 @@ func pick_up_item(item, quantity = 1, index = null):
 		var previousItem = inventory[item_index]
 		inventory[item_index] = item
 		inventory[item_index].quantity = quantity
-		save_inventory()
+		SaveManager.mark_dirty("inventory")
 		emit_signal("item_changed", [item_index])
 		SignalBus.emit_signal("TriggerFromItemReceived", item)
 		return previousItem
 	else:
 		inventory[item_index].quantity += quantity
-		save_inventory()
+		SaveManager.mark_dirty("inventory")
 		emit_signal("item_changed", [item_index])
 		SignalBus.emit_signal("TriggerFromItemReceived", item)
 		return inventory[item_index]
@@ -82,22 +82,22 @@ func set_item(item_index, item):
 	var previousItem = inventory[item_index]
 	inventory[item_index] = item
 	emit_signal("item_changed", [item_index])
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	return previousItem
-	
+
 func swap_items(item_index, target_item_index):
 	var targetItem = inventory[target_item_index]
 	var item = inventory[item_index]
 	inventory[target_item_index] = item
 	inventory[item_index] = targetItem
 	emit_signal("item_changed", [item_index, target_item_index])
-	save_inventory()
-	
+	SaveManager.mark_dirty("inventory")
+
 func remove_item(item_index):
 	var previousItem = inventory[item_index]
 	inventory[item_index] = null
 	emit_signal("item_changed", [item_index])
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	return previousItem
 
 func drop_item_container(pos: Vector2, parent_node: Node):
@@ -142,7 +142,7 @@ func consume_item(index, quantity = 1):
 	inventory[index].quantity -= quantity
 	if inventory[index].quantity <= 0:
 		inventory[index] = null
-	save_inventory()
+	SaveManager.mark_dirty("inventory")
 	UI.Backpack.inventory_display.update_inventory_display()
 
 func get_item_index(item) -> int:

@@ -47,7 +47,7 @@ func start(reference: Quest):
 		available_quests.remove_child(quest)
 		active_quests.add_child(quest)
 		quest._start()
-		save_quest_progress()
+		SaveManager.mark_dirty("quest_system")
 
 func _on_Quest_completed(quest):
 	active_quests.remove_child(quest)
@@ -55,7 +55,7 @@ func _on_Quest_completed(quest):
 	if quest.auto_deliver:
 		deliver(quest)
 		UI.TextBox.queue_text(quest.deliverText, "")
-	save_quest_progress()
+	SaveManager.mark_dirty("quest_system")
 
 func deliver(quest: Quest):
 	var rewards = quest.get_rewards()
@@ -66,7 +66,8 @@ func deliver(quest: Quest):
 	Inventory.change_gold(rewards.gold)
 	for item in rewards.items:
 		Inventory.pick_up_item(item.item, item.quantity)
-	save_quest_progress()
+	SaveManager.mark_dirty("quest_system")
+	SaveManager.mark_dirty("scene")
 
 func get_quest_log():
 	var quest_log : Array = []
@@ -102,10 +103,6 @@ func save_quest_progress():
 			continue
 		save_data.append(node.call("save"))
 	SaveManager.safe_write_json_lines(SaveManager.get_save_path(get_name()), save_data)
-	var world = get_tree().get_nodes_in_group("World")
-	if not world.empty():
-		world[0].save_scene()
-	Inventory.save_inventory()
 
 func load_quest_progress():
 	var lines = SaveManager.safe_read_json_lines(SaveManager.get_save_path(get_name()))
