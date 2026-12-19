@@ -3,10 +3,15 @@ class_name QuestFabricateItemObjective
 
 export var amount: int
 export var item_to_fabricate: Resource
-var node = self
+
+var _target_name : String = ""
 
 func _ready():
 	SignalBus.connect("item_fabricated", self, "_on_item_fabricated")
+	if item_to_fabricate:
+		var temp = item_to_fabricate.instance()
+		_target_name = temp.Name.to_lower()
+		temp.queue_free()
 
 func _on_item_fabricated(item) -> void:
 	var quest = get_parent().get_parent()
@@ -21,14 +26,8 @@ func _on_item_fabricated(item) -> void:
 			finish()
 
 func get_target_name() -> String:
-	return item_to_fabricate.instance().Name.to_lower()
+	return _target_name
 
 func as_text() -> String:
-	return(
-		"Fabricate %s %s%s %s" % 
-		[str(amount), 
-		item_to_fabricate.instance().Name.to_lower(), 
-		"s" if amount > 1 else "", 
-		"(completed)" if completed else ""]
-	)
+	return "Fabricate %s %s%s %s" % [str(amount), _target_name, "s" if amount > 1 else "", "(completed)" if completed else ""]
 

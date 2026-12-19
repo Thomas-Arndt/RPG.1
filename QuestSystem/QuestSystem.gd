@@ -5,6 +5,17 @@ onready var active_quests = $Active
 onready var completed_quests = $Completed
 onready var delivered_quests = $Delivered
 
+func _ready():
+	_validate_quest_ids()
+
+func _validate_quest_ids():
+	var seen = {}
+	for quest in available_quests.get_children():
+		var id = quest.quest_id if not quest.quest_id.empty() else quest.name
+		if seen.has(id):
+			push_warning("Duplicate quest_id: " + id)
+		seen[id] = true
+
 func find_available(reference: Quest):
 	return available_quests.find(reference)
 
@@ -59,7 +70,7 @@ func deliver(quest: Quest):
 	get_tree().get_nodes_in_group("World")[0].save_scene()
 
 func get_quest_log():
-	var quest_log : Array
+	var quest_log : Array = []
 	for quest in active_quests.get_quests():
 		if quest.active and not quest.is_multiple_quest_part:
 			quest_log.append({
@@ -109,10 +120,17 @@ func load_quest_progress():
 			if quest.get_name() == node_data["name"]:
 				available_quests.remove_child(quest)
 				get_node(node_data["parent"]).add_child(quest)
+				var fabricate_amounts = node_data.get("fabricate_objective_amounts", {})
+				var completed_objectives = node_data.get("completed_objectives", [])
 				for objective in quest.get_objectives():
 					objective.connect("completed", quest, "_on_Objective_completed")
 					if objective is QuestSlayObjective:
 						objective.amount = node_data["slay_objective_amounts"][objective.get_target_name()]
+					elif objective is QuestFabricateItemObjective:
+						if fabricate_amounts.has(objective.get_target_name()):
+							objective.amount = fabricate_amounts[objective.get_target_name()]
+					if objective.get_name() in completed_objectives and not objective.completed:
+						objective.completed = true
 				quest.connect("completed", self, "_on_Quest_completed", [quest])
 				quest.active = node_data["active"]
 				break
