@@ -16,9 +16,16 @@ func _ready():
 	quest = QuestSystem.find_available(quest_reference.instance())
 	if quest != null:
 		quest.connect("started", self, "_on_Quest_started")
+	SignalBus.connect("quest_available", self, "_on_quest_available")
 
 func _on_Quest_started():
 	active = false
+
+func _on_quest_available(available_quest: Quest) -> void:
+	if quest_reference != null and available_quest.filename == quest_reference.resource_path:
+		active = true
+		quest = available_quest
+		SaveManager.mark_dirty("scene")
 
 func interact() -> void:
 	if not active:
