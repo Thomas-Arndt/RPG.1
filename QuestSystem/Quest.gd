@@ -89,6 +89,7 @@ func save() -> Dictionary:
 		"parent" : get_parent().get_path(),
 		"name" : get_name(),
 		"active": active,
+		"quest_type": quest_type,
 		"slay_objective_amounts": slay_objectives_amounts,
 		"fabricate_objective_amounts": fabricate_objective_amounts,
 		"completed_objectives": completed_objectives,
