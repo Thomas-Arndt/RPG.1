@@ -1062,6 +1062,7 @@ shape = SubResource( 7 )
 
 [node name="CutSceneController" parent="CutScenes/CutSceneTrigger/ActorControllers" index="0" instance=ExtResource( 12 )]
 script = ExtResource( 19 )
+actor_is_player = true
 monologue = [ "I wouldn't go this way if I were you. It's dangerous..." ]
 speaker = "East Guard"
 

@@ -14,3 +14,11 @@ func run_function(transmitted_code):
 		triggered = true
 		var parent = get_parent()
 		parent.call_deferred(function, get_tree().get_nodes_in_group("Player")[0])
+
+func save():
+	var save_dict = {
+		"filename" : get_filename(),
+		"path" : get_path(),
+		"triggered" : triggered,
+	}
+	return save_dict

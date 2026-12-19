@@ -11,10 +11,9 @@ func package_choreography():
 	choreography.append([WAIT, 0.7])
 	monologue = [
 		"Excellent, you can now dig to your heart's content!",
-		"We should probably go check in with Loni to see if he has any guidance.",
 	]
 	choreography.append([DIALOGUE, monologue, "Fabio"])
-	#choreography.append([GIVE_QUEST, preload("res://QuestSystem/Quests/MQ_01_0080.tscn"), ""])
+	choreography.append([GIVE_QUEST, preload("res://QuestSystem/Quests/MQ_01_0080.tscn"), "Fabio"])
 	choreography.append([RELEASE_PLAYER])
 	choreography.append([RELEASE_ACTOR])
 	

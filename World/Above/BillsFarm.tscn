@@ -1,4 +1,4 @@
-[gd_scene load_steps=192 format=2]
+[gd_scene load_steps=193 format=2]
 
 [ext_resource path="res://World/Objects/Forage/ForageWorldComponent.tscn" type="PackedScene" id=1]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0010.tscn" type="PackedScene" id=2]
@@ -11,6 +11,7 @@
 [ext_resource path="res://Utils/Actions/InProgressQuestAction.tscn" type="PackedScene" id=9]
 [ext_resource path="res://World/Above/Farmland.tscn" type="PackedScene" id=10]
 [ext_resource path="res://World/Objects/Forage/ForageLayerComponent.tscn" type="PackedScene" id=11]
+[ext_resource path="res://World/Portals/Portal.tscn" type="PackedScene" id=12]
 [ext_resource path="res://Utils/Overlap/SceneLink.tscn" type="PackedScene" id=13]
 [ext_resource path="res://CutScenes/Controllers/IntroductionPortalController.gd" type="Script" id=14]
 [ext_resource path="res://NPC/NPC.tscn" type="PackedScene" id=15]
@@ -2125,9 +2126,11 @@ disabled = true
 
 [node name="CraftSurvivalKnifePlayerController" parent="CutSceneTriggers/CutSceneTrigger/ActorControllers" index="0" instance=ExtResource( 4 )]
 script = ExtResource( 43 )
+actor_is_player = true
 
 [node name="CraftSurvivalKnifeFabioController2" parent="CutSceneTriggers/CutSceneTrigger/ActorControllers" index="1" instance=ExtResource( 4 )]
 script = ExtResource( 40 )
+actor_is_fabio = true
 
 [node name="TriggerFromItemReceivedReceiver" parent="CutSceneTriggers/CutSceneTrigger" instance=ExtResource( 49 )]
 
@@ -2140,12 +2143,15 @@ shape = SubResource( 207 )
 
 [node name="IntroductionPlayerController" parent="CutSceneTriggers/CutSceneTrigger2/ActorControllers" index="0" instance=ExtResource( 4 )]
 script = ExtResource( 46 )
+actor_is_player = true
 
 [node name="IntroductionPortalController" parent="CutSceneTriggers/CutSceneTrigger2/ActorControllers" index="1" instance=ExtResource( 4 )]
 script = ExtResource( 14 )
+actor_reference = ExtResource( 12 )
 
 [node name="IntroductionFabioController" parent="CutSceneTriggers/CutSceneTrigger2/ActorControllers" index="2" instance=ExtResource( 4 )]
 script = ExtResource( 6 )
+actor_is_fabio = true
 
 [node name="CutSceneTrigger3" parent="CutSceneTriggers" instance=ExtResource( 5 )]
 active = true
@@ -2160,9 +2166,11 @@ disabled = true
 
 [node name="LayOfTheLandPlayerController" parent="CutSceneTriggers/CutSceneTrigger3/ActorControllers" index="0" instance=ExtResource( 4 )]
 script = ExtResource( 33 )
+actor_is_player = true
 
 [node name="LayOfTheLandFabioController" parent="CutSceneTriggers/CutSceneTrigger3/ActorControllers" index="1" instance=ExtResource( 4 )]
 script = ExtResource( 44 )
+actor_is_fabio = true
 
 [node name="TriggerFromItemFabricatedReceiver" parent="CutSceneTriggers/CutSceneTrigger3" instance=ExtResource( 47 )]
 item_resource = ExtResource( 48 )

@@ -73,7 +73,10 @@ func load_scene():
 						continue
 					if node_data["class"] == "ForageNode":
 						if node_data["time_remaining"] != null:
-							node.forage(node_data["time_remaining"])
+							if node_data["time_remaining"] > 0:
+								node.forage(node_data["time_remaining"])
+							elif node_data["time_remaining"] == 0:
+								node.regrow()
 					if node_data["class"] == "ForageLayerNode":
 						node.timer.start(node_data["time_remaining"])
 					if node_data["class"] == "MineralNode":

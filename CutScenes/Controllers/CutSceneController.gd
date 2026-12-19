@@ -4,6 +4,7 @@ signal finished
 signal release_player
 
 export (bool) var actor_is_player = false
+export (bool) var actor_is_fabio = false
 export (PackedScene) var actor_reference = null
 export (NodePath) var actor_path = null
 
@@ -16,6 +17,7 @@ var emote = null
 var displacement : Vector2
 
 const exclamation = preload("res://Effects/Emotes/Exclamation.tscn")
+const fabio = preload("res://Player/Fabio.tscn")
 
 onready var tween : Tween = $Tween
 onready var timer = $Timer
@@ -42,6 +44,7 @@ enum {
 }
 
 func _ready():
+	assert(not(actor_is_player and actor_is_fabio))
 	UI.TextBox.connect("finished", self, "dialogue_complete")
 
 func run_cut_scene():
@@ -101,7 +104,12 @@ func enter_actor(pos : Vector2) -> void:
 		toggle_visible_on()
 	elif actor_is_player:
 		actor = get_tree().get_nodes_in_group("Player")[0]
-	if actor.has_method("state_machine_pause"):
+	elif actor_is_fabio:
+		actor = null
+		actor = fabio.instance()
+		actor.global_position = pos
+		get_tree().get_nodes_in_group("Mobs")[0].add_child(actor)
+	if actor != null and actor.has_method("state_machine_pause"):
 		actor.state_machine_pause()
 	run_cut_scene()
 
