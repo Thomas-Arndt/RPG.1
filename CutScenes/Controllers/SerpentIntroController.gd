@@ -1,16 +1,18 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
-	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position])
-	choreography.append([WAIT, 0.75])
-	choreography.append([SCREEN_SHAKE])
-	choreography.append([HOP_UP])
-	choreography.append([HOP_DOWN])
-	choreography.append([WAIT, 1.5])
-	choreography.append([STOP_SCREEN_SHAKE])
-	choreography.append([CUSTOM, "RELEASE_SERPENT", []])
-	choreography.append([RELEASE_ACTOR])
-	choreography.append([RELEASE_PLAYER])
+	register_actor("player", {"is_player": true})
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
+	c_wait(0.75)
+	c_screen_shake()
+	c_hop_up("player")
+	c_hop_down("player")
+	c_wait(1.5)
+	c_stop_screen_shake()
+	c_custom("RELEASE_SERPENT")
+	c_release("player")
+	c_release_player()
+
 func custom_actions(action_name, args):
 	match action_name:
 		"RELEASE_SERPENT":

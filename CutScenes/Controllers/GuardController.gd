@@ -4,14 +4,15 @@ export (Array, String) var monologue
 export (String) var speaker
 
 func package_choreography():
-	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position])
-	choreography.append([CUSTOM, "move_away", []])
-	choreography.append([DIALOGUE, monologue, speaker])
-	choreography.append([RELEASE_PLAYER])
-	choreography.append([RELEASE_ACTOR])
-	choreography.append([CUSTOM, "reset_trigger", []])
-	choreography.append([CUSTOM, "repackage_choreography", []])
-	
+	register_actor("player", {"is_player": true})
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
+	c_custom("move_away")
+	c_dialogue(monologue, speaker)
+	c_release_player()
+	c_release("player")
+	c_custom("reset_trigger")
+	c_custom("repackage_choreography")
+
 func custom_actions(action_name, args):
 	var trigger = get_parent().get_parent()
 	match action_name:

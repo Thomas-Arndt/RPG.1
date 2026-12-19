@@ -1,21 +1,23 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
-	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position])
-	choreography.append([WAIT, 0.75])
-	choreography.append([HOP_UP])
-	choreography.append([HOP_DOWN])
-	choreography.append([CUSTOM, "SET_DISPLACEMENT", []])
-	choreography.append([CUSTOM, "MOVE_CAMERA", [0.2]])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([WAIT, 5.5])
-	choreography.append([CUSTOM, "REVERT_DISPLACEMENT", []])
-	choreography.append([CUSTOM, "MOVE_CAMERA", [0.2]])
-	choreography.append([WAIT, 0.75])
-	choreography.append([RELEASE_ACTOR])
-	choreography.append([RELEASE_PLAYER])
+	register_actor("player", {"is_player": true})
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
+	c_wait(0.75)
+	c_hop_up("player")
+	c_hop_down("player")
+	c_custom("SET_DISPLACEMENT")
+	c_custom("MOVE_CAMERA", [0.2])
+	c_pause_for_dialogue()
+	c_pause_for_dialogue()
+	c_pause_for_dialogue()
+	c_wait(5.5)
+	c_custom("REVERT_DISPLACEMENT")
+	c_custom("MOVE_CAMERA", [0.2])
+	c_wait(0.75)
+	c_release("player")
+	c_release_player()
+
 func custom_actions(action_name, args):
 	match action_name:
 		"SET_DISPLACEMENT":
