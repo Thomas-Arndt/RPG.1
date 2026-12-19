@@ -1,7 +1,7 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
-	register_actor("player", {"is_player": true})
+	register_actor("player", {"reference": actor_reference})
 	c_custom("fade_in")
 	c_wait(1)
 	c_dialogue(["..."], WorldStats.player_name)

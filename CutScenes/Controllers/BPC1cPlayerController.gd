@@ -1,7 +1,7 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
-	register_actor("player", {"is_player": true})
+	register_actor_from_exports("player")
 	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
 	c_emote("player", "exclamation", "show")
 	c_wait(0.5)

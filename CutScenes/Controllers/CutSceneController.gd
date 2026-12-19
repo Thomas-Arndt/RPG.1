@@ -66,6 +66,18 @@ func _ready():
 func register_actor(actor_name: String, config: Dictionary):
 	actor_configs[actor_name] = config
 
+func register_actor_from_exports(actor_name: String = "default"):
+	var config = {}
+	if actor_reference != null:
+		config = {"reference": actor_reference}
+	elif actor_path != null:
+		config = {"path": actor_path}
+	elif actor_is_player:
+		config = {"is_player": true}
+	elif actor_is_fabio:
+		config = {"is_fabio": true}
+	register_actor(actor_name, config)
+
 func set_active_actor(name: String):
 	active_actor_name = name
 	actor = actors.get(name, null)
