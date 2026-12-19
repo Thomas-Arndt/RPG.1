@@ -2,7 +2,7 @@ extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
 	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position])
-	choreography.append([CUSTOM, "CLOSE_BACKPACK", []])
+	choreography.append([CLOSE_BACKPACK])
 	choreography.append([WAIT, 0.5])
 	var monologue = [
 		"Bzzzt bzzzt bzzzt...",
@@ -19,10 +19,5 @@ func package_choreography():
 	
 func custom_actions(action_name, args):
 	match action_name:
-		"CLOSE_BACKPACK":
-			UI.Backpack.toggle_backpack()
-			if UI.Backpack.state:
-				actor.is_running = false
-			else:
-				actor.is_running = true
-			run_cut_scene()
+		_:
+			pass

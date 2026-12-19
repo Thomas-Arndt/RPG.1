@@ -44,7 +44,14 @@ enum {
 	DELIVER_QUEST,
 	HOP_UP,
 	HOP_DOWN,
-	FLIP_SPRITE
+	FLIP_SPRITE,
+	SCREEN_SHAKE,
+	STOP_SCREEN_SHAKE,
+	CLOSE_BACKPACK,
+	OPEN_PORTAL,
+	CLOSE_PORTAL,
+	TOGGLE_CAMERA_SMOOTHING,
+	SET_CAMERA_POSITION
 }
 
 func _ready():
@@ -102,7 +109,24 @@ func run_cut_scene():
 				hop_down()
 			FLIP_SPRITE:
 				flip_actor_sprite(action[1])
-			
+			SCREEN_SHAKE:
+				if len(action) > 1:
+					start_screen_shake(action[1], action[2], action[3], action[4])
+				else:
+					start_screen_shake()
+			STOP_SCREEN_SHAKE:
+				stop_screen_shake()
+			CLOSE_BACKPACK:
+				close_backpack()
+			OPEN_PORTAL:
+				open_portal()
+			CLOSE_PORTAL:
+				close_portal()
+			TOGGLE_CAMERA_SMOOTHING:
+				toggle_camera_smoothing()
+			SET_CAMERA_POSITION:
+				set_camera_position(action[1])
+
 	else:
 		cut_scene_finished()
 
@@ -258,6 +282,45 @@ func _on_Tween_tween_all_completed():
 	
 func _on_Timer_timeout():
 	is_acting = false
+	run_cut_scene()
+
+func get_camera() -> Camera2D:
+	return get_tree().get_nodes_in_group("World")[0].get_node("Camera2D")
+
+func get_remote_transform() -> RemoteTransform2D:
+	return get_tree().get_nodes_in_group("Player")[0].get_node("RemoteTransform2D")
+
+func start_screen_shake(duration = -1, intensity = 15, frequency = 5, offset = 0):
+	SignalBus.emit_signal("screen_shake", duration, intensity, frequency, offset)
+	run_cut_scene()
+
+func stop_screen_shake():
+	SignalBus.emit_signal("stop_camera_effect", "screen_shake")
+	run_cut_scene()
+
+func close_backpack():
+	UI.Backpack.toggle_backpack()
+	if actor and actor.get("is_running") != null:
+		actor.is_running = !UI.Backpack.state
+	run_cut_scene()
+
+func open_portal():
+	if actor and actor.has_method("open_and_hold"):
+		actor.open_and_hold()
+	run_cut_scene()
+
+func close_portal():
+	if actor and actor.has_method("close"):
+		actor.close()
+	run_cut_scene()
+
+func toggle_camera_smoothing():
+	var camera = get_camera()
+	camera.set_enable_follow_smoothing(!camera.smoothing_enabled)
+	run_cut_scene()
+
+func set_camera_position(pos: Vector2):
+	get_remote_transform().position = pos
 	run_cut_scene()
 
 func hop_up(height = 11.0):

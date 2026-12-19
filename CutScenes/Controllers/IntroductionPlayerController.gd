@@ -3,9 +3,9 @@ extends "res://CutScenes/Controllers/CutSceneController.gd"
 func package_choreography():
 	choreography.append([ENTER, Vector2(267, 154)])
 	choreography.append([VISIBLE_OFF])
-	choreography.append([CUSTOM, "TOGGLE_CAMERA_SMOOTHING", []])
-	choreography.append([CUSTOM, "SET_CAMERA", [Vector2(-375, 100)]])
-	choreography.append([CUSTOM, "TOGGLE_CAMERA_SMOOTHING", []])
+	choreography.append([TOGGLE_CAMERA_SMOOTHING])
+	choreography.append([SET_CAMERA_POSITION, Vector2(-375, 100)])
+	choreography.append([TOGGLE_CAMERA_SMOOTHING])
 	choreography.append([WAIT, 0.5])
 	choreography.append([CUSTOM, "MOVE_CAMERA", [Vector2(-375, 100), Vector2(0, 0), 10]])
 	choreography.append([WAIT, 2.5])
@@ -48,14 +48,6 @@ func custom_actions(action_name, args):
 	match action_name:
 		"TOGGLE_PLAYER_VISIBLE":
 			actor.visible = !actor.visible
-			run_cut_scene()
-		"TOGGLE_CAMERA_SMOOTHING":
-			var camera = get_tree().get_nodes_in_group("World")[0].get_node("Camera2D")
-			camera.set_enable_follow_smoothing(!camera.smoothing_enabled)
-			run_cut_scene()
-		"SET_CAMERA":
-			var player = get_tree().get_nodes_in_group("Player")[0]
-			player.get_node("RemoteTransform2D").position = args[0]
 			run_cut_scene()
 		"MOVE_CAMERA":
 			var player = get_tree().get_nodes_in_group("Player")[0]
