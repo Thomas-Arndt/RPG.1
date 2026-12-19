@@ -3,8 +3,8 @@ extends "res://CutScenes/Controllers/CutSceneController.gd"
 var pickaxe_recipe = preload("res://Crafting/Recipes/Tools/IronPickaxe.tres")
 
 func package_choreography():
-	register_actor("fabio", {"is_fabio": true})
-	c_enter("fabio", get_tree().get_nodes_in_group("Player")[0].global_position)
+	register_actor_from_exports("player")
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
 	c_wait(1.5)
 	c_dialogue(["Bzzzt bzzzt bzzzt..."], "Fabio")
 	c_wait(0.7)
@@ -19,7 +19,7 @@ func package_choreography():
 	c_wait(0.7)
 	c_give_quest(preload("res://QuestSystem/Quests/MQ_01_0070.tscn"), "Loni Jaro")
 	c_release_player()
-	c_release("fabio")
+	c_release("player")
 
 func custom_actions(action_name, args):
 	match action_name:

@@ -1,8 +1,8 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
 func package_choreography():
-	register_actor("fabio", {"is_fabio": true})
-	c_enter("fabio", get_tree().get_nodes_in_group("Player")[0].global_position)
+	register_actor_from_exports("player")
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
 	c_wait(0.5)
 	var monologue = [
 		"Bzzzt bzzzt bzzzt...",
@@ -16,4 +16,4 @@ func package_choreography():
 	]
 	c_dialogue(monologue, "Fabio")
 	c_release_player()
-	c_release("fabio")
+	c_release("player")
