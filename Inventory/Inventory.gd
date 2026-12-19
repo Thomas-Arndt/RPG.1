@@ -43,6 +43,7 @@ func set_max_gold(value):
 	
 func set_muon_pearls(value):
 	muon_pearls = value
+	save_inventory()
 	emit_signal("muon_pearls_changed", value)
 
 func change_muon_pearls(value):
@@ -53,6 +54,7 @@ func change_muon_pearls(value):
 
 func set_max_muon_pearls(value):
 	max_muon_pearls = value
+	save_inventory()
 	emit_signal("max_muon_pearls_changed", value)
 
 func pick_up_item(item, quantity = 1, index = null):
@@ -140,6 +142,7 @@ func consume_item(index, quantity = 1):
 	inventory[index].quantity -= quantity
 	if inventory[index].quantity <= 0:
 		inventory[index] = null
+	save_inventory()
 	UI.Backpack.inventory_display.update_inventory_display()
 
 func get_item_index(item) -> int:
@@ -155,8 +158,6 @@ func save_inventory():
 			inventory_resources_array.append({"path": slot.get_path(), "quantity": slot.quantity})
 		else:
 			inventory_resources_array.append({"path": null, "quantity": null})
-	var save_game = File.new()
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.WRITE)
 	var node_data = {
 		"gold" : gold,
 		"max_gold" : max_gold,
@@ -164,28 +165,24 @@ func save_inventory():
 		"max_muon_pearls": max_muon_pearls,
 		"inventory" : inventory_resources_array,
 	}
-	save_game.store_line(to_json(node_data))
-	save_game.close()
+	SaveManager.safe_write_json(SaveManager.get_save_path(get_name()), node_data)
 
 func load_inventory():
-	var save_game = File.new()
-	if not save_game.file_exists("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()]):
+	var node_data = SaveManager.safe_read_json(SaveManager.get_save_path(get_name()))
+	if node_data == null:
 		return
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.READ)
-	var node_data = parse_json(save_game.get_line())
 	for i in node_data.keys():
 		if i == "inventory":
 			for index in len(node_data[i]):
 				if node_data[i][index]["path"] != null:
 					inventory[index] = ResourceLoader.load(node_data[i][index]["path"])
 					inventory[index].quantity = node_data[i][index]["quantity"]
-				else: 
+				else:
 					inventory[index] = null
 				emit_signal("item_changed", [index])
 			continue
 		else:
 			set(i, node_data[i])
-	save_game.close()
 
 var ItemResources = {
 	"KEY": preload("res://Inventory/Items/Keys/Key.tres"),

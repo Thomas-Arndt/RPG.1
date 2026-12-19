@@ -16,7 +16,7 @@ func _ready():
 	assert(forage_item)
 	interaction_zone.connect("interaction_finished", self, "_on_interaction_finished")
 	action.forage_item = forage_item
-	if !File.new().file_exists(get_tree().get_nodes_in_group("World")[0].save_file):
+	if !SaveManager.save_exists(get_tree().get_nodes_in_group("World")[0].save_file):
 		regrow()
 
 func _on_interaction_finished(node):

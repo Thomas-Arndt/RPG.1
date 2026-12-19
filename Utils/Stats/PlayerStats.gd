@@ -69,8 +69,6 @@ func has_weapon_equipped():
 	return false
 
 func save_stats():
-	var save_game = File.new()
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.WRITE)
 	var node_data = {
 		"max_health" : max_health,
 		"health" : health,
@@ -78,15 +76,12 @@ func save_stats():
 		"playerLevel" : playerLevel,
 		"muon_attunement": muon_attunement,
 	}
-	save_game.store_line(to_json(node_data))
-	save_game.close()
+	SaveManager.safe_write_json(SaveManager.get_save_path(get_name()), node_data)
 
 func load_stats():
-	var save_game = File.new()
-	if not save_game.file_exists("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()]):
+	var node_data = SaveManager.safe_read_json(SaveManager.get_save_path(get_name()))
+	if node_data == null:
 		return
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.READ)
-	var node_data = parse_json(save_game.get_line())
 	for i in node_data.keys():
 		if i == "health":
 			set_health(node_data[i])
@@ -94,4 +89,3 @@ func load_stats():
 			set_max_health(node_data[i])
 		else:
 			set(i, node_data[i])
-	save_game.close()

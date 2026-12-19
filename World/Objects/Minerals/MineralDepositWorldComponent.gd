@@ -18,7 +18,7 @@ var depleted_sprite = preload("res://World/Objects/Minerals/MinedVein.png")
 func _ready():
 	assert(mine_item)
 	replenish()
-	if !File.new().file_exists(get_tree().get_nodes_in_group("World")[0].save_file):
+	if !SaveManager.save_exists(get_tree().get_nodes_in_group("World")[0].save_file):
 		replenish()
 	interaction_zone.connect("interaction_finished", self, "_on_interaction_finished")
 	action.mine_item = mine_item

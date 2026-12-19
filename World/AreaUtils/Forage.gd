@@ -11,7 +11,7 @@ onready var forage_nodes = $ForageNodes
 onready var timer = $Timer
 
 func _ready():
-	var has_save = File.new().file_exists(get_tree().get_nodes_in_group("World")[0].save_file)
+	var has_save = SaveManager.save_exists(get_tree().get_nodes_in_group("World")[0].save_file)
 	forage_layer_components = forage_nodes.get_children()
 	for node in forage_layer_components:
 		if node is ForageLayerNode:

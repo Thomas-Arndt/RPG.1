@@ -78,12 +78,4 @@ func spawn_player():
 		player.spawn_player()
 
 func initialize_directories():
-	var dir = Directory.new()
-	if not dir.dir_exists("user://Saves"):
-		dir.make_dir("user://Saves")
-	if not dir.dir_exists("user://Saves/0"):
-		dir.make_dir("user://Saves/0")
-	if not dir.dir_exists("user://Saves/1"):
-		dir.make_dir("user://Saves/1")
-	if not dir.dir_exists("user://Saves/2"):
-		dir.make_dir("user://Saves/2")
+	SaveManager.initialize_directories()

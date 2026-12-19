@@ -1,0 +1,68 @@
+extends Node
+
+func get_save_path(subsystem_name: String) -> String:
+	return "user://Saves/%s/%s.save" % [WorldStats.save_block, subsystem_name]
+
+func get_save_path_for_scene(scene_name: String) -> String:
+	return "user://Saves/%s/%s.save" % [WorldStats.save_block, scene_name]
+
+func save_exists(path: String) -> bool:
+	var f = File.new()
+	return f.file_exists(path)
+
+func safe_read_json_lines(path: String) -> Array:
+	var f = File.new()
+	if not f.file_exists(path):
+		return []
+	var err = f.open(path, File.READ)
+	if err != OK:
+		push_warning("SaveManager: Failed to open '%s' for reading (error %d)" % [path, err])
+		return []
+	var results = []
+	while f.get_position() < f.get_len():
+		var line = f.get_line()
+		var data = parse_json(line)
+		if data == null:
+			push_warning("SaveManager: Corrupt JSON line in '%s', skipping" % path)
+			continue
+		results.append(data)
+	f.close()
+	return results
+
+func safe_read_json(path: String):
+	var lines = safe_read_json_lines(path)
+	if lines.empty():
+		return null
+	return lines[0]
+
+func safe_write_json_lines(path: String, data: Array) -> void:
+	var f = File.new()
+	var err = f.open(path, File.WRITE)
+	if err != OK:
+		push_error("SaveManager: Failed to open '%s' for writing (error %d)" % [path, err])
+		return
+	for entry in data:
+		f.store_line(to_json(entry))
+	f.close()
+
+func safe_write_json(path: String, data: Dictionary) -> void:
+	safe_write_json_lines(path, [data])
+
+func initialize_directories() -> void:
+	var dir = Directory.new()
+	for folder in ["user://Saves", "user://Saves/0", "user://Saves/1", "user://Saves/2"]:
+		if not dir.dir_exists(folder):
+			dir.make_dir(folder)
+
+func delete_save_slot(slot: int) -> void:
+	var dir = Directory.new()
+	var path = "user://Saves/%d" % slot
+	if not dir.dir_exists(path):
+		return
+	if dir.open(path) == OK:
+		dir.list_dir_begin(true, true)
+		var file_name = dir.get_next()
+		while file_name != "":
+			dir.remove(file_name)
+			file_name = dir.get_next()
+		dir.list_dir_end()
