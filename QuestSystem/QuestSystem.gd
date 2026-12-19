@@ -51,9 +51,25 @@ func get_available_quests() -> Array:
 func is_available(reference: Quest) -> bool:
 	return available_quests.find(reference) != null
 	
+func evaluate_prerequisites(quest: Quest) -> bool:
+	for prereq in quest.prerequisites:
+		if prereq is QuestPrerequisite and not prereq.evaluate():
+			return false
+	return true
+
+func get_startable_quests() -> Array:
+	var result = []
+	for quest in available_quests.get_children():
+		if evaluate_prerequisites(quest):
+			result.append(quest)
+	return result
+
 func start(reference: Quest):
 	var quest: Quest = available_quests.find(reference)
 	if quest != null:
+		if not evaluate_prerequisites(quest):
+			push_warning("Quest '%s' prerequisites not met, cannot start" % quest.quest_id)
+			return
 		quest.connect("completed", self, "_on_Quest_completed", [quest])
 		available_quests.remove_child(quest)
 		active_quests.add_child(quest)
