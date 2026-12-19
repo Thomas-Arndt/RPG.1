@@ -8,6 +8,17 @@ onready var delivered_quests = $Delivered
 func _ready():
 	_validate_quest_ids()
 
+func reset():
+	for quest in active_quests.get_children():
+		active_quests.remove_child(quest)
+		available_quests.add_child(quest)
+	for quest in completed_quests.get_children():
+		completed_quests.remove_child(quest)
+		available_quests.add_child(quest)
+	for quest in delivered_quests.get_children():
+		delivered_quests.remove_child(quest)
+		available_quests.add_child(quest)
+
 func _validate_quest_ids():
 	var seen = {}
 	for quest in available_quests.get_children():

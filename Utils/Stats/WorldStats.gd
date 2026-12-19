@@ -18,6 +18,12 @@ func set_dimension(value : int):
 func get_dimension() -> int:
 	return DIMENSION
 	
+func reset():
+	DIMENSION = Dimensions.Green
+	last_loaded_scene = ""
+	player_spawn_vector = Vector2(270, 165)
+	player_spawn_direction = Vector2.DOWN
+
 func set_last_loaded_scene(scene):
 	last_loaded_scene = scene
 

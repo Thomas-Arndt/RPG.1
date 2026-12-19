@@ -62,6 +62,8 @@ func apply_action(action):
 		"nol_menu":
 			change_menu(states.NOL)
 		"new_menu":
+			new_name.text = ""
+			set_cursor("")
 			change_menu(states.NEW)
 		"load":
 			#change_menu(states.LOAD)
@@ -87,6 +89,11 @@ func apply_special_action(key):
 		"Shift":
 			new_keyboard.toggle_case()
 		"OK":
+			SaveManager.clear_dirty()
+			WorldStats.reset()
+			PlayerStats.reset()
+			Inventory.reset()
+			QuestSystem.reset()
 			WorldStats.player_name = new_name.text
 			WorldStats.save_block = nol_selector.get_children()[nol_cursor].code
 			WorldStats.save_stats()

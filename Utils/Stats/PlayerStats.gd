@@ -16,6 +16,12 @@ var playerLevel: int = 1 setget set_player_level
 var muon_attunement: bool = false setget set_muon_attunement
 
 func _ready():
+	reset()
+
+func reset():
+	experience = 0
+	playerLevel = 1
+	muon_attunement = false
 	set_max_health(10)
 	set_health(10)
 

@@ -38,15 +38,5 @@ func load_scene():
 		if node.has_method("match_dimension"):
 			node.match_dimension(WorldStats.DIMENSION)
 
-func update_scene(scene_name:String, node_path:String, property_name:String, value):
-	var scene_save_location = SaveManager.get_save_path_for_scene(scene_name)
-	var lines = SaveManager.safe_read_json_lines(scene_save_location)
-	if lines.empty():
-		return
-	for node_data in lines:
-		if node_data.get("path", "") == node_path:
-			node_data[property_name] = value
-	SaveManager.safe_write_json_lines(scene_save_location, lines)
-
 func get_class():
 	return "WorldScene"

@@ -25,6 +25,15 @@ export (Array, Resource) var inventory = [
 func _ready():
 	pass
 
+func reset():
+	gold = 0
+	max_gold = 999
+	muon_pearls = 10
+	max_muon_pearls = 999
+	for i in range(inventory.size()):
+		inventory[i] = null
+	emit_signal("item_changed", range(inventory.size()))
+
 func set_gold(value):
 	gold = value
 	SaveManager.mark_dirty("inventory")
