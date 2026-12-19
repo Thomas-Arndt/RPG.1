@@ -5,14 +5,15 @@ onready var bat2 = null
 onready var bat = preload("res://Enemies/Bat.tscn")
 
 func package_choreography():
-	choreography.append([CUSTOM, "BAT_ONE_ENTER", []])
-	choreography.append([CUSTOM, "BAT_TWO_ENTER", []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([WAIT, 1.7])
-	choreography.append([CUSTOM, "BAT_ONE_DIE", []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])	
-	choreography.append([WAIT, 2.4])
-	choreography.append([CUSTOM, "BAT_TWO_DIE", []])
+	register_actor("bats", {})
+	c_custom("BAT_ONE_ENTER")
+	c_custom("BAT_TWO_ENTER")
+	c_pause_for_dialogue()
+	c_wait(1.7)
+	c_custom("BAT_ONE_DIE")
+	c_pause_for_dialogue()
+	c_wait(2.4)
+	c_custom("BAT_TWO_DIE")
 
 func custom_actions(action_name, args):
 	match action_name:

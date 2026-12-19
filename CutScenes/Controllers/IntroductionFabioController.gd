@@ -3,20 +3,21 @@ extends "res://CutScenes/Controllers/CutSceneController.gd"
 var pos: Vector2
 
 func package_choreography():
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([WAIT, 0.5])
-	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position+(Vector2(22, 12))])
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([WAIT, 1])	
-	choreography.append([EMOTE, "exclamation", "show"])
-	choreography.append([CUSTOM, "HOP_UP", []])
-	choreography.append([CUSTOM, "HOP_DOWN", []])
-	choreography.append([WAIT, 1])		
-	choreography.append([EMOTE, "exclamation", "hide"])	
-	choreography.append([PAUSE_FOR_DIALOGUE, []])
-	choreography.append([EXIT])
+	register_actor("fabio", {"is_fabio": true})
+	c_pause_for_dialogue()
+	c_pause_for_dialogue()
+	c_pause_for_dialogue()
+	c_wait(0.5)
+	c_enter("fabio", get_tree().get_nodes_in_group("Player")[0].global_position + Vector2(22, 12))
+	c_pause_for_dialogue()
+	c_wait(1)
+	c_emote("fabio", "exclamation", "show")
+	c_custom("HOP_UP")
+	c_custom("HOP_DOWN")
+	c_wait(1)
+	c_emote("fabio", "exclamation", "hide")
+	c_pause_for_dialogue()
+	c_exit("fabio")
 
 func custom_actions(action_name, args):
 	match action_name:

@@ -3,26 +3,24 @@ extends "res://CutScenes/Controllers/CutSceneController.gd"
 var pickaxe_recipe = preload("res://Crafting/Recipes/Tools/IronPickaxe.tres")
 
 func package_choreography():
-	choreography.append([ENTER, get_tree().get_nodes_in_group("Player")[0].global_position])
-	choreography.append([WAIT, 1.5])
+	register_actor_from_exports("player")
+	c_enter("player", get_tree().get_nodes_in_group("Player")[0].global_position)
+	c_wait(1.5)
+	c_dialogue(["Bzzzt bzzzt bzzzt..."], "Fabio")
+	c_wait(0.7)
 	var monologue = [
-		"Bzzzt bzzzt bzzzt...",
-	]
-	choreography.append([DIALOGUE, monologue, "Fabio"])
-	choreography.append([WAIT, 0.7])
-	monologue = [
 		"Hey there! I couldn't help but hear that you require a hand-held excavation device.",
 		"As it just so happens, my self-repair systems have just restored the schematics for an iron pickaxe.",
 		"That is just one of the many useful tools that are awaiting recovery from my databanks.",
 		"If you can locate two iron bars and some wood, I can fabricate you one in a jiffy.",
 	]
-	choreography.append([DIALOGUE, monologue, "Fabio"])
-	choreography.append([CUSTOM, "add_pickaxe_recipe", []])
-	choreography.append([WAIT, 0.7])	
-	choreography.append([GIVE_QUEST, preload("res://QuestSystem/Quests/MQ_01_0070.tscn"), "Loni Jaro"])
-	choreography.append([RELEASE_PLAYER])
-	choreography.append([RELEASE_ACTOR])
-	
+	c_dialogue(monologue, "Fabio")
+	c_custom("add_pickaxe_recipe")
+	c_wait(0.7)
+	c_give_quest(preload("res://QuestSystem/Quests/MQ_01_0070.tscn"), "Loni Jaro")
+	c_release_player()
+	c_release("player")
+
 func custom_actions(action_name, args):
 	match action_name:
 		"add_pickaxe_recipe":

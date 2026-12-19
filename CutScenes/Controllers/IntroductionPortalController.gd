@@ -1,17 +1,15 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
-
 func package_choreography():
-	choreography.append([ENTER, Vector2(267, 145)])
-	choreography.append([CUSTOM, "initialize", []])
-	choreography.append([WAIT, 11])
-	choreography.append([CUSTOM, "open_and_hold", []])
-	choreography.append([WAIT, 2.7])
-	choreography.append([CUSTOM, "close", []])
-	choreography.append([WAIT, 1])
-	choreography.append([EXIT])
-	choreography.append([DELETE_ACTOR])
-
+	register_actor("portal", {"reference": actor_reference})
+	c_enter("portal", Vector2(267, 145))
+	c_custom("initialize")
+	c_wait(11)
+	c_custom("open_and_hold")
+	c_wait(2.7)
+	c_custom("close")
+	c_wait(1)
+	c_exit("portal")
 
 func custom_actions(action_name, args):
 	match action_name:
