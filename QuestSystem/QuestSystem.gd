@@ -117,7 +117,7 @@ func _advance_chain(quest: Quest) -> void:
 			continue
 		if next.get_parent() != available_quests:
 			continue
-		SignalBus.emit_signal("quest_available", next)
+		SignalBus.call_deferred("emit_signal", "quest_available", next)
 
 func _check_parent_completion(quest: Quest, visited: Dictionary) -> void:
 	if quest.parent_quest == null:
@@ -148,7 +148,7 @@ func _check_parent_completion(quest: Quest, visited: Dictionary) -> void:
 func _on_prerequisites_changed(_value = null) -> void:
 	for quest in available_quests.get_children():
 		if not quest.prerequisites.empty() and evaluate_prerequisites(quest):
-			SignalBus.emit_signal("quest_available", quest)
+			SignalBus.call_deferred("emit_signal", "quest_available", quest)
 
 func get_quest_log():
 	var quest_log : Array = []
