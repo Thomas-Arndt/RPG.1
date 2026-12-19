@@ -15,6 +15,7 @@ var is_acting = false
 var is_speaking = false
 var emote = null
 var displacement : Vector2
+var hop_start_pos : Vector2
 
 const exclamation = preload("res://Effects/Emotes/Exclamation.tscn")
 const fabio = preload("res://Player/Fabio.tscn")
@@ -40,7 +41,10 @@ enum {
 	MOVE_CAMERA,
 	RETURN_CAMERA,
 	GIVE_QUEST,
-	DELIVER_QUEST
+	DELIVER_QUEST,
+	HOP_UP,
+	HOP_DOWN,
+	FLIP_SPRITE
 }
 
 func _ready():
@@ -81,14 +85,23 @@ func run_cut_scene():
 				emote(action[1], action[2])
 			MOVE_CAMERA:
 				set_displacement("set", action[1])
-				move_camera(action[2], action[3])
+				move_camera(action[2])
 			RETURN_CAMERA:
 				set_displacement("return")
-				move_camera(action[1], action[2])
+				move_camera(action[1])
 			GIVE_QUEST:
 				give_quest(action[1], action[2])
 			DELIVER_QUEST:
 				deliver_quest(action[1], action[2])
+			HOP_UP:
+				if len(action) > 1:
+					hop_up(action[1])
+				else:
+					hop_up()
+			HOP_DOWN:
+				hop_down()
+			FLIP_SPRITE:
+				flip_actor_sprite(action[1])
 			
 	else:
 		cut_scene_finished()
@@ -214,8 +227,9 @@ func set_displacement(mode, location = Vector2.ZERO):
 	elif mode == "return":
 		displacement = -displacement
 
-func move_camera(scene, duration):
-	var remote_transform : RemoteTransform2D = get_node("/root/Game/" + scene + "/YSort/Player/RemoteTransform2D")
+func move_camera(duration):
+	var player = get_tree().get_nodes_in_group("Player")[0]
+	var remote_transform : RemoteTransform2D = player.get_node("RemoteTransform2D")
 	tween.interpolate_property(remote_transform, "position", remote_transform.position, remote_transform.position + displacement, duration, Tween.TRANS_LINEAR, Tween.EASE_IN)
 	is_acting = true
 	tween.start()
@@ -244,6 +258,29 @@ func _on_Tween_tween_all_completed():
 	
 func _on_Timer_timeout():
 	is_acting = false
+	run_cut_scene()
+
+func hop_up(height = 11.0):
+	if actor and actor.get("sprite"):
+		hop_start_pos = actor.sprite.position
+		var target = hop_start_pos + Vector2(0, -height)
+		tween.interpolate_property(actor.sprite, "position", hop_start_pos, target, 0.2, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		is_acting = true
+		tween.start()
+	else:
+		run_cut_scene()
+
+func hop_down():
+	if actor and actor.get("sprite"):
+		tween.interpolate_property(actor.sprite, "position", actor.sprite.position, hop_start_pos, 0.2, Tween.TRANS_CUBIC, Tween.EASE_IN)
+		is_acting = true
+		tween.start()
+	else:
+		run_cut_scene()
+
+func flip_actor_sprite(direction):
+	if actor and actor.has_method("flip_sprite"):
+		actor.flip_sprite(direction)
 	run_cut_scene()
 
 func package_choreography():

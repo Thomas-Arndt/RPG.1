@@ -14,7 +14,7 @@ func package_choreography():
 	choreography.append([MOVE_TO, Vector2(503, -598), 0.5, "walk"])
 	choreography.append([CUSTOM, "EXPLODE", []])
 	choreography.append([WAIT, 0.25])
-	choreography.append([CUSTOM, "FLIP_SPRITE", []])
+	choreography.append([FLIP_SPRITE, 1])
 	choreography.append([WAIT, 0.25])
 	monologue = [
 		"You there! You shouldn't be here!",
@@ -50,6 +50,5 @@ func custom_actions(action_name, args):
 			actor.anim_player.play("implode")
 			yield(actor.anim_player, "animation_finished")
 			run_cut_scene()
-		"FLIP_SPRITE":
-			actor.flip_sprite(1)
-			run_cut_scene()
+		_:
+			pass

@@ -19,8 +19,8 @@ func package_choreography():
 	]
 	choreography.append([DIALOGUE, monologue, WorldStats.player_name])
 	choreography.append([WAIT, 1])
-	choreography.append([CUSTOM, "HOP_UP", []])
-	choreography.append([CUSTOM, "HOP_DOWN", []])
+	choreography.append([HOP_UP, 9])
+	choreography.append([HOP_DOWN])
 	monologue = [
 		"Bzzzt bzzzt bzzzt...",
 	]
@@ -50,21 +50,16 @@ func custom_actions(action_name, args):
 			actor.visible = !actor.visible
 			run_cut_scene()
 		"TOGGLE_CAMERA_SMOOTHING":
-			var camera = get_node("/root/Game/BillsFarm/Camera2D")
+			var camera = get_tree().get_nodes_in_group("World")[0].get_node("Camera2D")
 			camera.set_enable_follow_smoothing(!camera.smoothing_enabled)
 			run_cut_scene()
 		"SET_CAMERA":
-			get_node("/root/Game/BillsFarm/YSort/Player/RemoteTransform2D").position = args[0]
+			var player = get_tree().get_nodes_in_group("Player")[0]
+			player.get_node("RemoteTransform2D").position = args[0]
 			run_cut_scene()
 		"MOVE_CAMERA":
-			tween.interpolate_property(get_node("/root/Game/BillsFarm/YSort/Player/RemoteTransform2D"), "position", args[0], args[1], args[2], Tween.TRANS_LINEAR, Tween.EASE_IN)
-			is_acting = true
-			tween.start()
-		"HOP_UP":
-			tween.interpolate_property(actor.sprite, "position", Vector2(0, -9), Vector2(0, -18), 0.2, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-			is_acting = true
-			tween.start()
-		"HOP_DOWN":
-			tween.interpolate_property(actor.sprite, "position", Vector2(0, -18), Vector2(0, -9), 0.2, Tween.TRANS_CUBIC, Tween.EASE_IN)
+			var player = get_tree().get_nodes_in_group("Player")[0]
+			var remote_transform = player.get_node("RemoteTransform2D")
+			tween.interpolate_property(remote_transform, "position", args[0], args[1], args[2], Tween.TRANS_LINEAR, Tween.EASE_IN)
 			is_acting = true
 			tween.start()
