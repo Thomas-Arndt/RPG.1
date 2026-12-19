@@ -18,6 +18,14 @@ func add_node_to(transmitted_code) -> Node:
 		return new_node
 	return null 
 
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+	if triggered:
+		var new_node = add_node_to(signal_code)
+		if new_node is PortalNode:
+			new_node.anim_player.stop()
+			new_node.anim_player.play("holding")
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

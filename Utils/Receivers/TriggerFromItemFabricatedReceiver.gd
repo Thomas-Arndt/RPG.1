@@ -17,6 +17,9 @@ func _trigger_from_item_fabricated(item):
 		if parent is Trigger:
 			parent.trigger()
 			
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

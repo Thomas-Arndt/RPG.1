@@ -18,6 +18,12 @@ func set_dimension(value : int):
 func get_dimension() -> int:
 	return DIMENSION
 	
+func reset():
+	DIMENSION = Dimensions.Green
+	last_loaded_scene = ""
+	player_spawn_vector = Vector2(270, 165)
+	player_spawn_direction = Vector2.DOWN
+
 func set_last_loaded_scene(scene):
 	last_loaded_scene = scene
 
@@ -25,8 +31,6 @@ func get_last_loaded_scene() -> String:
 	return last_loaded_scene
 	
 func save_stats():
-	var save_game = File.new()
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.WRITE)
 	var node_data = {
 		"DIMENSION" : DIMENSION,
 		"player_spawn_vector_x" : player_spawn_vector.x,
@@ -36,15 +40,12 @@ func save_stats():
 		"player_name": player_name,
 		"last_loaded_scene" : last_loaded_scene,
 	}
-	save_game.store_line(to_json(node_data))
-	save_game.close()
+	SaveManager.safe_write_json(SaveManager.get_save_path(get_name()), node_data)
 
 func load_stats():
-	var save_game = File.new()
-	if not save_game.file_exists("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()]):
+	var node_data = SaveManager.safe_read_json(SaveManager.get_save_path(get_name()))
+	if node_data == null:
 		return
-	save_game.open("user://Saves/%s/%s.save" % [WorldStats.save_block, get_name()], File.READ)
-	var node_data = parse_json(save_game.get_line())
 	for i in node_data.keys():
 		match i:
 			"player_spawn_vector_x":
@@ -60,7 +61,6 @@ func load_stats():
 				player_spawn_direction.y = node_data[i]
 				continue
 		self.set(i, node_data[i])
-	save_game.close()
 	
 enum Dimensions {
 	Red,

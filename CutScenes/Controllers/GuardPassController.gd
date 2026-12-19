@@ -21,5 +21,5 @@ func custom_actions(action_name, args):
 			run_cut_scene()
 		"deactivate_trigger":
 			trigger.active = false
-			get_tree().get_nodes_in_group("World")[0].save_scene()
+			SaveManager.mark_dirty("scene")
 			run_cut_scene()

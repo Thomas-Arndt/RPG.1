@@ -60,7 +60,7 @@ func interact() -> void:
 			UI.TextBox.queue_text(main_quest.deliverText, speaker_name)
 			yield(UI.TextBox, "finished")
 			emit_signal("finished")
-			get_tree().get_nodes_in_group("World")[0].save_scene()
+			SaveManager.mark_dirty("scene")
 			if (follow_up_quest != null):
 				emit_signal("has_follow_up_quest", follow_up_quest, speaker_name)
 
@@ -82,6 +82,11 @@ func has_all_required_items():
 					if not Inventory.has_item(requiredItem):
 						has_all_items = false
 	return has_all_items
+
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+	completed_quests = data.get("completed_quests", completed_quests)
+	set_quest()
 
 func save():
 	var save_dict = {

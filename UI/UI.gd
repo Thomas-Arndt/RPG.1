@@ -6,6 +6,7 @@ onready var HealthBar: Node = $HealthBar
 onready var Backpack: Node = $Backpack
 onready var MainMenu: Node = $MainMenu
 onready var QuestLog: Node = $QuestLog
+onready var GameMenu: Node = $GameMenu
 
 enum states {
 	TITLE,

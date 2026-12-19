@@ -33,6 +33,11 @@ func remove_rock():
 	collision_shape.set_deferred("disabled", true)
 	active = false
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+	if not active:
+		remove_rock()
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

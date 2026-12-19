@@ -16,7 +16,7 @@ func _ready():
 	assert(forage_item)
 	interaction_zone.connect("interaction_finished", self, "_on_interaction_finished")
 	action.forage_item = forage_item
-	if !File.new().file_exists(get_tree().get_nodes_in_group("World")[0].save_file):
+	if !SaveManager.save_exists(get_tree().get_nodes_in_group("World")[0].save_file):
 		regrow()
 
 func _on_interaction_finished(node):
@@ -39,6 +39,14 @@ func regrow():
 	shadow_sprite.visible = true
 	collision_shape.set_deferred("disabled", false)
 	interaction_zone.collision_shape.set_deferred("disabled", false)
+
+func restore(data: Dictionary) -> void:
+	var time = data.get("time_remaining", null)
+	if time != null:
+		if time > 0:
+			forage(time)
+		elif time == 0:
+			regrow()
 
 func save():
 	var save_dict = {

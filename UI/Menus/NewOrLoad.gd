@@ -5,6 +5,9 @@ onready var selector : Node = $CenterContainer/NoLSelector
 var active : bool = true
 
 func _ready():
+	refresh_save_blocks()
+
+func refresh_save_blocks():
 	for i in range(3):
 		var block = selector.get_child(i)
 		var data = get_save_block_data(i)
@@ -14,15 +17,13 @@ func _ready():
 
 func get_save_block_data(save_block) -> Object:
 	var block_data = {"block_name": "(" + str(save_block+1) + ") ", "action": null}
-	var save_game = File.new()
-	if not save_game.file_exists("user://Saves/%s/%s.save" % [save_block, "WorldStats"]):
+	var save_path = "user://Saves/%s/%s.save" % [save_block, "WorldStats"]
+	if not SaveManager.save_exists(save_path):
 		block_data["block_name"] += "New Game"
 		block_data["action"] = "new_menu"
 		return block_data
-	save_game.open("user://Saves/%s/%s.save" % [save_block, "WorldStats"], File.READ)
-	var node_data = parse_json(save_game.get_line())
-	for i in node_data.keys():
-		if i == "player_name":
-			block_data["block_name"] += node_data[i]
+	var node_data = SaveManager.safe_read_json(save_path)
+	if node_data != null and node_data.has("player_name"):
+		block_data["block_name"] += node_data["player_name"]
 	block_data["action"] = "load"
 	return block_data

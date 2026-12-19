@@ -33,11 +33,14 @@ func start_cutscene(node):
 func release_player():
 	player.paused(false)
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),
 		"path" : get_path(),
-		"class" : "CompletedQuestAction",
+		"class" : "CutsceneTriggerAction",
 		"active" : active,
 	}
 	return save_dict

@@ -32,3 +32,6 @@ signal item_fabricated(item)
 
 #GlobalCutscenes
 signal run_global_cutscene(cutscene_name)
+
+#GameMenu
+signal return_to_main_menu

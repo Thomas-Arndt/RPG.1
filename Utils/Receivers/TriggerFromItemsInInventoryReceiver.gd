@@ -27,6 +27,9 @@ func has_required_resources():
 				return false
 	return true
 
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

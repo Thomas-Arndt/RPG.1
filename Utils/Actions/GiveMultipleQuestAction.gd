@@ -53,6 +53,9 @@ func start_quests():
 	for quest in quests:
 		QuestSystem.start(quest)
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

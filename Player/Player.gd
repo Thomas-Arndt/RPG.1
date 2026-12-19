@@ -63,6 +63,18 @@ func _physics_process(delta):
 		MINE:
 			mine_state()
 	
+	if Input.is_action_just_pressed("game_menu") and UI.TextBox.complete:
+		if UI.GameMenu.active:
+			UI.GameMenu.close_menu()
+			is_running = true
+		else:
+			UI.GameMenu.open_menu()
+			is_running = false
+		return
+
+	if UI.GameMenu.active:
+		return
+
 	if Input.is_action_just_pressed("quick_action_1"):
 		process_action(0)
 	if Input.is_action_just_pressed("quick_action_2"):
@@ -89,7 +101,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("quest_log") and UI.TextBox.complete:
 		is_running = !is_running
 		UI.QuestLog.show_hide_quest_log()
-	
+
 	# Debug Input Key
 	if Input.is_action_just_pressed("debug"):
 		pass

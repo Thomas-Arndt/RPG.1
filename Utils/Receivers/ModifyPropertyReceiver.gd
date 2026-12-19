@@ -19,6 +19,11 @@ func apply_modification():
 		var parent = get_parent()
 		parent.set_deferred(property, value_array[0])
 
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+	if triggered:
+		apply_modification()
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

@@ -34,7 +34,7 @@ func _ready():
 	interaction_zone.connect("interaction_finished", self, "_on_interaction_finished")
 	action = interaction_zone.Actions.get_children()[0]
 	set_harvest_item()
-	if !File.new().file_exists(get_tree().get_nodes_in_group("World")[0].save_file):
+	if !SaveManager.save_exists(get_tree().get_nodes_in_group("World")[0].save_file):
 		sow_seeds()
 	
 func progress_growth():
@@ -48,7 +48,7 @@ func progress_growth():
 		stages.FRUIT:
 			current_stage = stages.RIPE
 	set_growth_stage(current_stage)
-	get_tree().get_nodes_in_group("World")[0].save_scene()
+	SaveManager.mark_dirty("scene")
 	timer.start(growth_stage_time)
 
 func set_growth_stage(stage):
@@ -103,10 +103,18 @@ func _on_Timer_timeout():
 func _on_interaction_finished(node):
 	if current_stage == stages.RIPE:
 		sow_seeds()
-		get_tree().get_nodes_in_group("World")[0].save_scene()
+		SaveManager.mark_dirty("scene")
 	
 func set_harvest_item():
 	action.set_harvest_item(crop)
+
+func restore(data: Dictionary) -> void:
+	var time = data.get("time_remaining", null)
+	var stage = data.get("current_stage", null)
+	if time != null and stage != null:
+		set_growth_stage(int(stage))
+		current_stage = int(stage)
+		start_growing(float(time))
 
 func save():
 	var save_dict = {

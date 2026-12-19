@@ -8,6 +8,7 @@ func _ready():
 	add_child(destination)
 	set_UI_state("Main")
 	SignalBus.connect("scene_link_entered", self, "_on_Scene_Link_entered")
+	SignalBus.connect("return_to_main_menu", self, "_on_Return_to_main_menu")
 
 func _on_Scene_Link_entered(destination_reference):
 	if ResourceLoader.exists(destination_reference):
@@ -16,17 +17,15 @@ func _on_Scene_Link_entered(destination_reference):
 
 func unmount_scene(transition : bool = true):
 	pause_player()
-	PlayerStats.save_stats()
 	if transition:
 		TransitionLayer.scene_out()
 		yield(TransitionLayer, "finished")
 	var menu = get_tree().get_nodes_in_group("Menu")
 	if len(menu) > 0:
 		remove_child(menu[0])
+	SaveManager.flush_all()
 	var origin = get_tree().get_nodes_in_group("World")
 	if len(origin) > 0:
-		origin[0].save_scene()
-		Inventory.save_inventory()
 		remove_child(origin[0])
 		origin[0].queue_free()
 	yield(get_tree(), "idle_frame")
@@ -77,13 +76,14 @@ func spawn_player():
 	if player != null:
 		player.spawn_player()
 
+func _on_Return_to_main_menu():
+	yield(unmount_scene(), "completed")
+	var destination = ResourceLoader.load(default_scene).instance()
+	add_child(destination)
+	set_UI_state("Main")
+	UI.MainMenu.show()
+	UI.MainMenu.set_active(true)
+	TransitionLayer.scene_in()
+
 func initialize_directories():
-	var dir = Directory.new()
-	if not dir.dir_exists("user://Saves"):
-		dir.make_dir("user://Saves")
-	if not dir.dir_exists("user://Saves/0"):
-		dir.make_dir("user://Saves/0")
-	if not dir.dir_exists("user://Saves/1"):
-		dir.make_dir("user://Saves/1")
-	if not dir.dir_exists("user://Saves/2"):
-		dir.make_dir("user://Saves/2")
+	SaveManager.initialize_directories()

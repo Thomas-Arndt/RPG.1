@@ -14,7 +14,7 @@ func _ready():
 func remove_node(transmitted_code):
 	if (transmitted_code == signal_code):
 		triggered = true
-		get_tree().get_nodes_in_group("World")[0].save_scene()
+		SaveManager.mark_dirty("scene")
 		var node_to_remove = get_child(0)
 		if node_to_remove == null:
 			node_to_remove = get_parent()
@@ -25,6 +25,11 @@ func remove_node(transmitted_code):
 				new_save_node.set_save_dict(save())
 				get_tree().get_nodes_in_group("World")[0].add_child(new_save_node)
 			node_to_remove.queue_free()
+
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+	if triggered:
+		remove_node(signal_code)
 
 func save():
 	var save_dict = {

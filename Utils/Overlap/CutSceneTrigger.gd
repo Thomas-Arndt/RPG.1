@@ -42,6 +42,10 @@ func trigger():
 	if active and not triggered:
 		start_cutscene(get_tree().get_nodes_in_group("Player")[0])
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+	triggered = data.get("triggered", triggered)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

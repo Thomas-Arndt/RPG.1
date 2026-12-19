@@ -38,6 +38,9 @@ func interact() -> void:
 		yield(UI.TextBox, "finished")
 		emit_signal("finished")	
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),
