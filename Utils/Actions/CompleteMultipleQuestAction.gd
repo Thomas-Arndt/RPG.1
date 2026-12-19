@@ -83,6 +83,11 @@ func has_all_required_items():
 						has_all_items = false
 	return has_all_items
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+	completed_quests = data.get("completed_quests", completed_quests)
+	set_quest()
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

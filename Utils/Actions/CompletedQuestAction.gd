@@ -68,6 +68,10 @@ func hasAllRequiredItems(quest):
 					return false
 	return true
 
+func restore(data: Dictionary) -> void:
+	active = data.get("active", active)
+	set_quest()
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

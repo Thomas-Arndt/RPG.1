@@ -8,6 +8,7 @@ func _ready():
 	add_child(destination)
 	set_UI_state("Main")
 	SignalBus.connect("scene_link_entered", self, "_on_Scene_Link_entered")
+	SignalBus.connect("return_to_main_menu", self, "_on_Return_to_main_menu")
 
 func _on_Scene_Link_entered(destination_reference):
 	if ResourceLoader.exists(destination_reference):
@@ -76,6 +77,17 @@ func spawn_player():
 	var player = get_player()
 	if player != null:
 		player.spawn_player()
+
+func _on_Return_to_main_menu():
+	QuestSystem.save_quest_progress()
+	WorldStats.save_stats()
+	yield(unmount_scene(), "completed")
+	var destination = ResourceLoader.load(default_scene).instance()
+	add_child(destination)
+	set_UI_state("Main")
+	UI.MainMenu.show()
+	UI.MainMenu.set_active(true)
+	TransitionLayer.scene_in()
 
 func initialize_directories():
 	SaveManager.initialize_directories()

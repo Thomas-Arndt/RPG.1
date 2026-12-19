@@ -5,6 +5,9 @@ onready var selector : Node = $CenterContainer/NoLSelector
 var active : bool = true
 
 func _ready():
+	refresh_save_blocks()
+
+func refresh_save_blocks():
 	for i in range(3):
 		var block = selector.get_child(i)
 		var data = get_save_block_data(i)

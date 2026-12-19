@@ -52,6 +52,17 @@ func disable_node():
 	interaction_zone.collision_shape.set_deferred("disabled", true)
 	active = false
 	
+func restore(data: Dictionary) -> void:
+	available = data.get("available", available)
+	active = data.get("active", active)
+	if active:
+		grow()
+	else:
+		disable_node()
+	var time = data.get("time_remaining", 0)
+	if time > 0:
+		timer.start(time)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

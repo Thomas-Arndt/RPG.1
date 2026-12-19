@@ -108,6 +108,14 @@ func _on_interaction_finished(node):
 func set_harvest_item():
 	action.set_harvest_item(crop)
 
+func restore(data: Dictionary) -> void:
+	var time = data.get("time_remaining", null)
+	var stage = data.get("current_stage", null)
+	if time != null and stage != null:
+		set_growth_stage(int(stage))
+		current_stage = int(stage)
+		start_growing(float(time))
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

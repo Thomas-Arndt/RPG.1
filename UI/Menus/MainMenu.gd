@@ -224,7 +224,11 @@ func hide():
 	new.visible = false
 
 func show():
+	state = states.NOL
+	nol_cursor = 0
+	new_or_load.refresh_save_blocks()
 	apply_menu_change()
+	highlight_active_row(nol_selector, nol_cursor)
 	active = true
 	
 func set_active(value):

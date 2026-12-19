@@ -40,6 +40,14 @@ func regrow():
 	collision_shape.set_deferred("disabled", false)
 	interaction_zone.collision_shape.set_deferred("disabled", false)
 
+func restore(data: Dictionary) -> void:
+	var time = data.get("time_remaining", null)
+	if time != null:
+		if time > 0:
+			forage(time)
+		elif time == 0:
+			regrow()
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

@@ -26,6 +26,11 @@ func remove_node(transmitted_code):
 				get_tree().get_nodes_in_group("World")[0].add_child(new_save_node)
 			node_to_remove.queue_free()
 
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+	if triggered:
+		remove_node(signal_code)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

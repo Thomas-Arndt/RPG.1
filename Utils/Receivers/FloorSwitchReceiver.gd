@@ -32,6 +32,12 @@ func _on_Floor_Switch_Signal(code, state):
 		last_trigger_state = state
 
 
+func restore(data: Dictionary) -> void:
+	triggered = data.get("triggered", triggered)
+	last_trigger_state = data.get("last_triggered_state", last_trigger_state)
+	if triggered:
+		_on_Floor_Switch_Signal(signal_code, last_trigger_state)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

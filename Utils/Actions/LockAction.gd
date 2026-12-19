@@ -40,6 +40,12 @@ func consume_key():
 			Inventory.consume_item(index)
 			break
 
+func restore(data: Dictionary) -> void:
+	locked = data.get("locked", locked)
+	active = data.get("active", active)
+	if not active and accessible:
+		emit_signal("unlocked")
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

@@ -46,6 +46,12 @@ func activate_node():
 func _on_Timer_timeout():
 	activate_node()
 
+func restore(data: Dictionary) -> void:
+	active_node_count = data.get("active_node_count", active_node_count)
+	var time = data.get("time_remaining", 0)
+	if time > 0:
+		timer.start(time)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

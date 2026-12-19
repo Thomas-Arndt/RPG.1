@@ -56,6 +56,12 @@ func _on_Spawn_died(node):
 	emit_signal("spawn_died")
 	spawn_count -= 1
 
+func restore(data: Dictionary) -> void:
+	spawn_count = data.get("spawn_count", spawn_count)
+	var time = data.get("time_remaining", 0)
+	if time > 0:
+		timer.start(time)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

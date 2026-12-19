@@ -43,6 +43,9 @@ func match_dimension(state):
 		sprite.visible = false
 		collision_shape.set_deferred("disabled", true)
 
+func restore(data: Dictionary) -> void:
+	is_open = data.get("is_open", is_open)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),

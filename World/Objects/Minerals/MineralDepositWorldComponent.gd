@@ -39,6 +39,11 @@ func replenish():
 	sprite.texture = world_item.texture
 	interaction_zone.collision_shape.set_deferred("disabled", false)
 
+func restore(data: Dictionary) -> void:
+	var time = data.get("time_remaining", null)
+	if time != null:
+		depleted(time)
+
 func save():
 	var save_dict = {
 		"filename" : get_filename(),
