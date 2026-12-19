@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=2]
+[gd_scene load_steps=53 format=2]
 
 [ext_resource path="res://World/Objects/Buildings/Hut.tscn" type="PackedScene" id=1]
 [ext_resource path="res://World/Objects/Buildings/HutDoor.tscn" type="PackedScene" id=2]
@@ -17,13 +17,12 @@
 [ext_resource path="res://Utils/Actions/CompletedQuestAction.tscn" type="PackedScene" id=15]
 [ext_resource path="res://Utils/Overlap/CutSceneTrigger.tscn" type="PackedScene" id=16]
 [ext_resource path="res://CutScenes/Controllers/CutSceneController.tscn" type="PackedScene" id=17]
-[ext_resource path="res://CutScenes/Controllers/FabioInterruptsBobController.gd" type="Script" id=18]
+[ext_resource path="res://CutScenes/Controllers/CS_005_TinyTown_FabioChimesIn.gd" type="Script" id=18]
 [ext_resource path="res://Utils/Receivers/RunFunctionReceiver.tscn" type="PackedScene" id=19]
-[ext_resource path="res://CutScenes/Controllers/TinyTown/DaleConversation1PlayerController.gd" type="Script" id=20]
+[ext_resource path="res://CutScenes/Controllers/CS_004_TinyTown_DaleConversation.gd" type="Script" id=20]
 [ext_resource path="res://Utils/Actions/GiveQuestAction.tscn" type="PackedScene" id=21]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0050.tscn" type="PackedScene" id=22]
 [ext_resource path="res://NPC/NPC.tscn" type="PackedScene" id=23]
-[ext_resource path="res://CutScenes/Controllers/TinyTown/DaleConversation1DoorController.gd" type="Script" id=24]
 [ext_resource path="res://World/Objects/Forage/ForageWorldComponent.tscn" type="PackedScene" id=25]
 [ext_resource path="res://World/Objects/Forage/WoodWorld.tres" type="Resource" id=26]
 [ext_resource path="res://World/Objects/Forage/Wood.tres" type="Resource" id=27]
@@ -31,7 +30,6 @@
 [ext_resource path="res://NPC/Clothes/Shirts/npc-shirts-blue.png" type="Texture" id=29]
 [ext_resource path="res://NPC/Clothes/Pants/npc-pants-brown.png" type="Texture" id=30]
 [ext_resource path="res://NPC/NPCs/BaseNPCSpriteSheet.png" type="Texture" id=31]
-[ext_resource path="res://CutScenes/Controllers/GenericFabioController.gd" type="Script" id=33]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0080.tscn" type="PackedScene" id=34]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0090.tscn" type="PackedScene" id=35]
 
@@ -492,13 +490,9 @@ shape = SubResource( 222 )
 
 [node name="DaleConversation1" parent="CutSceneTriggers" instance=ExtResource( 16 )]
 
-[node name="PlayerController" parent="CutSceneTriggers/DaleConversation1/ActorControllers" index="0" instance=ExtResource( 17 )]
+[node name="Controller" parent="CutSceneTriggers/DaleConversation1/ActorControllers" index="0" instance=ExtResource( 17 )]
 script = ExtResource( 20 )
-actor_is_player = true
-
-[node name="DoorConroller" parent="CutSceneTriggers/DaleConversation1/ActorControllers" index="1" instance=ExtResource( 17 )]
-script = ExtResource( 24 )
-actor_path = NodePath("../../../../YSort/Buildings/HutDoor2")
+door_path = NodePath("../../../../YSort/Buildings/HutDoor2")
 
 [node name="RunFunctionReceiver" parent="CutSceneTriggers/DaleConversation1" instance=ExtResource( 19 )]
 signal_code = "dale_conversation_1"
@@ -506,13 +500,8 @@ function = "start_cutscene"
 
 [node name="FABIOChimesIn" parent="CutSceneTriggers" instance=ExtResource( 16 )]
 
-[node name="Player" parent="CutSceneTriggers/FABIOChimesIn/ActorControllers" index="0" instance=ExtResource( 17 )]
+[node name="Controller" parent="CutSceneTriggers/FABIOChimesIn/ActorControllers" index="0" instance=ExtResource( 17 )]
 script = ExtResource( 18 )
-actor_is_player = true
-
-[node name="Fabio" parent="CutSceneTriggers/FABIOChimesIn/ActorControllers" index="1" instance=ExtResource( 17 )]
-script = ExtResource( 33 )
-actor_is_fabio = true
 
 [node name="RunFunctionReceiver" parent="CutSceneTriggers/FABIOChimesIn" instance=ExtResource( 19 )]
 signal_code = "fabio-interrupts-bob"

@@ -151,11 +151,11 @@ func c_give_quest(quest: PackedScene, speaker: String):
 func c_deliver_quest(quest: PackedScene, speaker: String):
 	choreography.append({"action": DELIVER_QUEST, "quest": quest, "speaker": speaker})
 
-func c_hop_up(actor_name: String, height: float = 11.0):
-	choreography.append({"action": HOP_UP, "actor": actor_name, "height": height})
+func c_hop_up(actor_name: String, height: float = 11.0, duration: float = 0.2):
+	choreography.append({"action": HOP_UP, "actor": actor_name, "height": height, "duration": duration})
 
-func c_hop_down(actor_name: String):
-	choreography.append({"action": HOP_DOWN, "actor": actor_name})
+func c_hop_down(actor_name: String, duration: float = 0.2):
+	choreography.append({"action": HOP_DOWN, "actor": actor_name, "duration": duration})
 
 func c_flip_sprite(actor_name: String, direction):
 	choreography.append({"action": FLIP_SPRITE, "actor": actor_name, "direction": direction})
@@ -308,9 +308,9 @@ func _dispatch_dict(step: Dictionary):
 		DELIVER_QUEST:
 			deliver_quest(step["quest"], step["speaker"])
 		HOP_UP:
-			hop_up(step.get("height", 11.0))
+			hop_up(step.get("height", 11.0), step.get("duration", 0.2))
 		HOP_DOWN:
-			hop_down()
+			hop_down(step.get("duration", 0.2))
 		FLIP_SPRITE:
 			flip_actor_sprite(step["direction"])
 		SCREEN_SHAKE:
@@ -463,19 +463,19 @@ func emote(type, action):
 		"question":
 			pass
 
-func hop_up(height = 11.0):
+func hop_up(height = 11.0, duration = 0.2):
 	if actor and actor.get("sprite"):
 		hop_start_pos = actor.sprite.position
 		var target = hop_start_pos + Vector2(0, -height)
-		tween.interpolate_property(actor.sprite, "position", hop_start_pos, target, 0.2, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		tween.interpolate_property(actor.sprite, "position", hop_start_pos, target, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
 		is_acting = true
 		tween.start()
 	else:
 		run_cut_scene()
 
-func hop_down():
+func hop_down(duration = 0.2):
 	if actor and actor.get("sprite"):
-		tween.interpolate_property(actor.sprite, "position", actor.sprite.position, hop_start_pos, 0.2, Tween.TRANS_CUBIC, Tween.EASE_IN)
+		tween.interpolate_property(actor.sprite, "position", actor.sprite.position, hop_start_pos, duration, Tween.TRANS_CUBIC, Tween.EASE_IN)
 		is_acting = true
 		tween.start()
 	else:

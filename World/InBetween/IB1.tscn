@@ -8,8 +8,7 @@
 [ext_resource path="res://World/AreaUtils/Area.gd" type="Script" id=6]
 [ext_resource path="res://Utils/Overlap/CutSceneTrigger.tscn" type="PackedScene" id=7]
 [ext_resource path="res://CutScenes/Controllers/CutSceneController.tscn" type="PackedScene" id=8]
-[ext_resource path="res://CutScenes/Controllers/IB1PlayerCutscene1Controller.gd" type="Script" id=9]
-[ext_resource path="res://CutScenes/Controllers/IB1ShaeDBiznisCutscene1.gd" type="Script" id=10]
+[ext_resource path="res://CutScenes/Controllers/CS_006_IB1_Discovery.gd" type="Script" id=9]
 [ext_resource path="res://NPC/Specials/Shae D Biznes/ShaeDBiznes.tscn" type="PackedScene" id=11]
 
 [sub_resource type="ConvexPolygonShape2D" id=2]
@@ -271,13 +270,9 @@ active = true
 position = Vector2( 0, 7 )
 shape = SubResource( 16 )
 
-[node name="IB1PlayerCutscene1Controller" parent="Triggers/CutSceneTrigger/ActorControllers" index="0" instance=ExtResource( 8 )]
+[node name="Controller" parent="Triggers/CutSceneTrigger/ActorControllers" index="0" instance=ExtResource( 8 )]
 script = ExtResource( 9 )
-actor_path = NodePath("../../../../YSort/Player")
-
-[node name="IB1ShaeDBiznisCutscene1" parent="Triggers/CutSceneTrigger/ActorControllers" index="1" instance=ExtResource( 8 )]
-script = ExtResource( 10 )
-actor_reference = ExtResource( 11 )
+shady_reference = ExtResource( 11 )
 
 [editable path="Camera2D"]
 [editable path="YSort/Portals/Portal"]

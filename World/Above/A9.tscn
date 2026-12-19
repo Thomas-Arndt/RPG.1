@@ -18,10 +18,7 @@
 [ext_resource path="res://Utils/Controllers/SpawnController.tscn" type="PackedScene" id=16]
 [ext_resource path="res://Utils/Overlap/CutSceneTrigger.tscn" type="PackedScene" id=17]
 [ext_resource path="res://CutScenes/Controllers/CutSceneController.tscn" type="PackedScene" id=18]
-[ext_resource path="res://CutScenes/Controllers/A9PlayerCutScene1Controller.gd" type="Script" id=19]
-[ext_resource path="res://CutScenes/Controllers/A9VoidLordCutScene1Controller.gd" type="Script" id=21]
-[ext_resource path="res://CutScenes/Controllers/A9PortalCutScene1Controller.gd" type="Script" id=22]
-[ext_resource path="res://CutScenes/Controllers/A9BatsCutScene1Controller.gd" type="Script" id=24]
+[ext_resource path="res://CutScenes/Controllers/CS_008_A9_VoidLordIntro.gd" type="Script" id=19]
 [ext_resource path="res://Utils/Controllers/RandomEncounterController.tscn" type="PackedScene" id=25]
 [ext_resource path="res://World/Objects/Signs/InformationBoard.tscn" type="PackedScene" id=26]
 
@@ -1317,17 +1314,8 @@ active = true
 [node name="CollisionShape2D" parent="CutSceneTriggers/CutSceneTrigger1/TriggerArea" index="0"]
 shape = SubResource( 3 )
 
-[node name="A9PlayerCutScene1Controller" parent="CutSceneTriggers/CutSceneTrigger1/ActorControllers" index="0" instance=ExtResource( 18 )]
+[node name="Controller" parent="CutSceneTriggers/CutSceneTrigger1/ActorControllers" index="0" instance=ExtResource( 18 )]
 script = ExtResource( 19 )
-
-[node name="A9VoidLordCutScene1Controller" parent="CutSceneTriggers/CutSceneTrigger1/ActorControllers" index="1" instance=ExtResource( 18 )]
-script = ExtResource( 21 )
-
-[node name="A9PortalCutScene1Controller" parent="CutSceneTriggers/CutSceneTrigger1/ActorControllers" index="2" instance=ExtResource( 18 )]
-script = ExtResource( 22 )
-
-[node name="A9BatsCutScene1Controller" parent="CutSceneTriggers/CutSceneTrigger1/ActorControllers" index="3" instance=ExtResource( 18 )]
-script = ExtResource( 24 )
 
 [editable path="Terrain"]
 [editable path="Camera2D"]

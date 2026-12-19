@@ -15,10 +15,8 @@
 [ext_resource path="res://Utils/Overlap/CutSceneTrigger.tscn" type="PackedScene" id=13]
 [ext_resource path="res://CutScenes/Controllers/SerpentIntroController.gd" type="Script" id=14]
 [ext_resource path="res://Utils/Camera/ScreenShakeRandom.tscn" type="PackedScene" id=15]
-[ext_resource path="res://CutScenes/Controllers/BPC1cPlayerController.gd" type="Script" id=16]
-[ext_resource path="res://CutScenes/Controllers/BPC1cShadyBusinessController.gd" type="Script" id=17]
+[ext_resource path="res://CutScenes/Controllers/CS_007_BPC1c_ShadyBusiness.gd" type="Script" id=16]
 [ext_resource path="res://NPC/Specials/Shae D Biznes/ShaeDBiznes.tscn" type="PackedScene" id=18]
-[ext_resource path="res://CutScenes/Controllers/BPC1cPortalController.gd" type="Script" id=19]
 [ext_resource path="res://World/Portals/Portal.tscn" type="PackedScene" id=20]
 [ext_resource path="res://Utils/Receivers/AddNodeReceiver.tscn" type="PackedScene" id=21]
 [ext_resource path="res://World/Portals/Portal1.tscn" type="PackedScene" id=22]
@@ -367,17 +365,10 @@ active = true
 [node name="CollisionShape2D" parent="Triggers/ShadyBusinessTrigger/TriggerArea" index="0"]
 shape = SubResource( 79 )
 
-[node name="PlayerController" parent="Triggers/ShadyBusinessTrigger/ActorControllers" index="0" instance=ExtResource( 12 )]
+[node name="Controller" parent="Triggers/ShadyBusinessTrigger/ActorControllers" index="0" instance=ExtResource( 12 )]
 script = ExtResource( 16 )
-actor_path = NodePath("../../../../YSort/Player")
-
-[node name="ShadyBusinessController" parent="Triggers/ShadyBusinessTrigger/ActorControllers" index="1" instance=ExtResource( 12 )]
-script = ExtResource( 17 )
-actor_reference = ExtResource( 18 )
-
-[node name="PortalController" parent="Triggers/ShadyBusinessTrigger/ActorControllers" index="2" instance=ExtResource( 12 )]
-script = ExtResource( 19 )
-actor_reference = ExtResource( 20 )
+shady_reference = ExtResource( 18 )
+portal_reference = ExtResource( 20 )
 
 [editable path="Terrain"]
 [editable path="Camera2D"]
