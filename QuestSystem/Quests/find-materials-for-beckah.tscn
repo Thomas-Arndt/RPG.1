@@ -5,6 +5,7 @@
 [ext_resource path="res://World/Objects/Forage/LeatherLeaf.tres" type="Resource" id=3]
 
 [node name="find-materials-for-beckah" instance=ExtResource( 1 )]
+quest_type = 1
 title = "Leaves for Beckah"
 description = "Beckah wouldlike you to help her find 4 leather leaf."
 startText = [ "Hey there! Would you be willing to help me out?", "I need to collect some Leather Leaf, but I am afraid of the strange mosnters that suddenly appeared.", "If you could help me collect 4 leather leaf, I would really appreciate it. It grows near water." ]

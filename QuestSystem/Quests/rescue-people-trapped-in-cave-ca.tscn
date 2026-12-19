@@ -4,6 +4,7 @@
 [ext_resource path="res://QuestSystem/EnvironmentRewards/UpdateSaveProperty.tscn" type="PackedScene" id=2]
 
 [node name="rescue-people-trapped-in-cave-ca" instance=ExtResource( 1 )]
+quest_type = 1
 title = "Rescue the Miners"
 description = "Rescue the people trapped in the cave."
 startText = [ "When the cave collapsed, I thought I was done for...", "Three of my friends are trapped, can you help them please?" ]

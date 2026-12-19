@@ -208,7 +208,6 @@ deliver_text = [ "You found everyone! Thank you so much for helping us!", "Come 
 
 [node name="CompletedQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="2" instance=ExtResource( 29 )]
 quest_reference = ExtResource( 31 )
-follow_up_quest = ExtResource( 30 )
 speaker_name = "Jimbo"
 
 [node name="NPC2" parent="YSort/NPCs" index="1" instance=ExtResource( 23 )]

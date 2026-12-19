@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://QuestSystem/QuestSystem.gd" type="Script" id=1]
 [ext_resource path="res://QuestSystem/QuestContainer.gd" type="Script" id=2]
@@ -11,6 +11,17 @@
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0010.tscn" type="PackedScene" id=16]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0030.tscn" type="PackedScene" id=17]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0050.tscn" type="PackedScene" id=18]
+[ext_resource path="res://QuestSystem/Quests/0060-go-meet-dr.tscn" type="PackedScene" id=19]
+[ext_resource path="res://QuestSystem/Quests/0070-check-out-the-cellars.tscn" type="PackedScene" id=20]
+[ext_resource path="res://QuestSystem/Quests/bob-asks-for-help-at-cave-ca.tscn" type="PackedScene" id=21]
+[ext_resource path="res://QuestSystem/Quests/find-materials-for-beckah.tscn" type="PackedScene" id=22]
+[ext_resource path="res://QuestSystem/Quests/rescue-people-trapped-in-cave-ca.tscn" type="PackedScene" id=23]
+[ext_resource path="res://QuestSystem/Quests/rescue-person-1.tscn" type="PackedScene" id=24]
+[ext_resource path="res://QuestSystem/Quests/rescue-person-2.tscn" type="PackedScene" id=25]
+[ext_resource path="res://QuestSystem/Quests/rescue-person-3.tscn" type="PackedScene" id=26]
+[ext_resource path="res://QuestSystem/Quests/rescue-the-miners-in-cave-ca.tscn" type="PackedScene" id=27]
+[ext_resource path="res://QuestSystem/Quests/use-pickaxe-to-access-cave-ca.tscn" type="PackedScene" id=28]
+[ext_resource path="res://QuestSystem/Quests/wilburs-iron-bars.tscn" type="PackedScene" id=29]
 
 [node name="QuestSystem" type="Node"]
 script = ExtResource( 1 )
@@ -36,6 +47,28 @@ startText = [ "*** PROXIMITY ALERT ***", "My emergency sensors detect potentiall
 [node name="MQ_01_0080" parent="Available" instance=ExtResource( 7 )]
 
 [node name="MQ_01_0090" parent="Available" instance=ExtResource( 8 )]
+
+[node name="0060-go-meet-dr" parent="Available" instance=ExtResource( 19 )]
+
+[node name="0070-check-out-the-cellars" parent="Available" instance=ExtResource( 20 )]
+
+[node name="bob-asks-for-help-at-cave-ca" parent="Available" instance=ExtResource( 21 )]
+
+[node name="find-materials-for-beckah" parent="Available" instance=ExtResource( 22 )]
+
+[node name="rescue-people-trapped-in-cave-ca" parent="Available" instance=ExtResource( 23 )]
+
+[node name="rescue-person-1" parent="Available" instance=ExtResource( 24 )]
+
+[node name="rescue-person-2" parent="Available" instance=ExtResource( 25 )]
+
+[node name="rescue-person-3" parent="Available" instance=ExtResource( 26 )]
+
+[node name="rescue-the-miners-in-cave-ca" parent="Available" instance=ExtResource( 27 )]
+
+[node name="use-pickaxe-to-access-cave-ca" parent="Available" instance=ExtResource( 28 )]
+
+[node name="wilburs-iron-bars" parent="Available" instance=ExtResource( 29 )]
 
 [node name="Active" type="Node" parent="."]
 script = ExtResource( 2 )

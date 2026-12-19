@@ -1979,7 +1979,6 @@ parameters/playback = SubResource( 222 )
 
 [node name="CompletedQuestAction2" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="0" instance=ExtResource( 3 )]
 quest_reference = ExtResource( 29 )
-follow_up_quest = ExtResource( 7 )
 speaker_name = "Beni Jaro"
 
 [node name="GiveQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="1" instance=ExtResource( 27 )]
@@ -1993,7 +1992,6 @@ speaker_name = "Beni Jaro"
 
 [node name="CompletedQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="3" instance=ExtResource( 3 )]
 quest_reference = ExtResource( 7 )
-follow_up_quest = ExtResource( 50 )
 speaker_name = "Beni Jaro"
 
 [node name="GiveQuestAction2" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="4" instance=ExtResource( 27 )]

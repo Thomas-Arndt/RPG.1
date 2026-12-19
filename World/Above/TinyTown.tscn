@@ -387,7 +387,6 @@ parameters/idle/blend_position = Vector2( 0.0267112, 0.575966 )
 
 [node name="CompletedQuestAction" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="0" instance=ExtResource( 15 )]
 quest_reference = ExtResource( 13 )
-follow_up_quest = ExtResource( 22 )
 speaker_name = "Loni Jaro"
 
 [node name="GiveQuestAction" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="1" instance=ExtResource( 21 )]
@@ -401,7 +400,6 @@ speaker_name = "Loni Jaro"
 
 [node name="CompletedQuestAction3" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="3" instance=ExtResource( 15 )]
 quest_reference = ExtResource( 34 )
-follow_up_quest = ExtResource( 35 )
 speaker_name = "Loni Jaro"
 
 [node name="Dale" parent="YSort/NPCs" instance=ExtResource( 23 )]
