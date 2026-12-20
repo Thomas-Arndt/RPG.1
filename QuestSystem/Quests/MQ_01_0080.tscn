@@ -6,9 +6,11 @@
 
 [node name="MQ_01_0080" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 3 ) ]
-title = "Directions to Orrelsbad Caverns"
-description = "We have a tool to dig, now we just need directions. Surely Loni can point us in the right direction."
-startText = [ "We should probably go check in with Loni to see if he has any guidance." ]
-deliverText = [ "Oh, hello again! Back already? And you have something to dig with, that's excellent!", "Of course I can give you directions to the caverns. I've been there once or twice." ]
+title = "The Missing Forager"
+description = "Find and rescue a forager who went missing in the wilds."
+startText = [ "Please! My partner went out foraging and hasn't come back. I'm so worried!" ]
+progressText = [ "Search for the missing forager in the forest." ]
+deliverText = [ "Oh thank you! Thank you so much! They mentioned seeing something large out there... be careful." ]
+quest_id = "MQ_01_0080"
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

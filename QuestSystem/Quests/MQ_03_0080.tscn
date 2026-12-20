@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_03_0090.tscn" type="PackedScene" id=3]
+
+[node name="MQ_03_0080" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Volunteers"
+description = "Address who will serve as the conduit in the In-Between."
+startText = [ "Volunteers step forward. Each has their own reason." ]
+progressText = [ "Address who will serve as the conduit." ]
+auto_deliver = true
+quest_id = "MQ_03_0080"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

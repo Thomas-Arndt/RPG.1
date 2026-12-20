@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0060" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Lost Lullaby"
+description = "Reunite the melody and words of a lullaby split across dimensions."
+startText = [ "There's a lullaby my grandmother hummed. Nobody remembers the words anymore. It's been gnawing at me." ]
+progressText = [ "Find the complete version of the lullaby in the Red dimension." ]
+deliverText = [ "These are the words? After all this time... Thank you. You've given me back something I thought was gone forever." ]
+_reward_experience = 35
+quest_id = "SQ_02_0060"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0110" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Soldier's Keepsake"
+description = "Find the Green counterpart of a Red soldier and compare their family heirlooms."
+startText = [ "This carved stone has been in my family for generations. I've heard the surface people have similar ones. Can you find out?" ]
+progressText = [ "Find the soldier's Green counterpart in the plains settlement and compare the stones." ]
+deliverText = [ "They fit together. All these generations, and neither family knew the other half existed." ]
+_reward_experience = 35
+quest_id = "SQ_02_0110"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

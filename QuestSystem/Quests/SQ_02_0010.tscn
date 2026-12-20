@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0010" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Rebuilding the Breakwater"
+description = "Help a coastal builder restore the breakwater before storm season."
+startText = [ "The breakwater's wrecked and storm season's coming. I need stone and timber." ]
+progressText = [ "Gather materials and help place breakwater segments." ]
+deliverText = [ "She'll hold now. The sea does what it does, but we're ready." ]
+_reward_experience = 20
+quest_id = "SQ_02_0010"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

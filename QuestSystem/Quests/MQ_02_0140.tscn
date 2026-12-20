@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="MQ_02_0140" instance=ExtResource( 1 )]
+title = "A Familiar Face"
+description = "Deliver a personal item from a Green NPC to their Red dimension counterpart."
+startText = [ "I've heard there are people over there, in the other dimension. Would you... could you bring this to whoever I am on the other side?" ]
+progressText = [ "Find the Green NPC's Red counterpart and deliver the item." ]
+deliverText = [ "Someone I've never met sent me my grandmother's ring? How is this possible?" ]
+quest_id = "MQ_02_0140"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

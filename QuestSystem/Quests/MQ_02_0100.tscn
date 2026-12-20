@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestSlayObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=3]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0110.tscn" type="PackedScene" id=4]
+
+[node name="MQ_02_0100" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 4 ) ]
+title = "The First Reckoning"
+description = "Defeat the Void Serpent in the Red dimension."
+startText = [ "A massive void serpent circles the chamber, entering and exiting through four doors." ]
+progressText = [ "Defeat the Void Serpent." ]
+auto_deliver = true
+quest_id = "MQ_02_0100"
+
+[node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+amount = 1
+target_to_slay = ExtResource( 3 )

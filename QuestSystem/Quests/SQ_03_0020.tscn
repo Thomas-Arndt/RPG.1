@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_03_0020" instance=ExtResource( 1 )]
+quest_type = 1
+title = "What You Left Behind"
+description = "Revisit locations from earlier in the game and see the impact of your choices."
+startText = [ "The world has changed since you passed through. Go see for yourself." ]
+progressText = [ "Revisit places from earlier in your journey." ]
+auto_deliver = true
+_reward_experience = 40
+quest_id = "SQ_03_0020"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

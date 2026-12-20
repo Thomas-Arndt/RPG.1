@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_03_0070.tscn" type="PackedScene" id=3]
+
+[node name="MQ_03_0060" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Red Command"
+description = "Secure Red dimension cooperation for the rift closure."
+startText = [ "The commander will hear you out. Make it count." ]
+progressText = [ "Convince Red military leadership to cooperate." ]
+deliverText = [ "I don't do this for the surface people. I do this for us." ]
+quest_id = "MQ_03_0060"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0040" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Doctor's Competitor"
+description = "Gather void samples for an independent researcher challenging the doctor's theories."
+startText = [ "Dr. Dochteur isn't the only one studying this. I have my own theories. I need samples to compare." ]
+progressText = [ "Gather 3 void samples from specific locations for the researcher." ]
+deliverText = [ "The data is conclusive. I was wrong about the rifts closing on their own. But the question was worth asking." ]
+_reward_experience = 25
+quest_id = "SQ_02_0040"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

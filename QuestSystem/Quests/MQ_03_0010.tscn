@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_03_0020.tscn" type="PackedScene" id=3]
+
+[node name="MQ_03_0010" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "What You Are"
+description = "Return to Dr. Dochteur and receive a world-shattering revelation."
+startText = [ "Come back to my clearing. We need to talk." ]
+progressText = [ "Return to Dr. Dochteur and hear what he has to say." ]
+auto_deliver = true
+quest_id = "MQ_03_0010"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0115.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0110" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Into Custody"
+description = "Survive detention by Red military forces and prove you are not a threat."
+startText = [ "Red military patrols converge. You are surrounded." ]
+progressText = [ "Prove you're not a threat to the Red soldiers." ]
+deliverText = [ "That way leads to the nothing-place. You came from there, you can go back." ]
+quest_id = "MQ_02_0110"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

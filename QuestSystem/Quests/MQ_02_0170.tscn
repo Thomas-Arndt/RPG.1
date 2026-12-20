@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0180.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0170" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Other Doctor"
+description = "Meet Red Dr. Dochteur and his assistant Marin."
+startText = [ "You're from another dimension. My counterpart sent you. What can you do?" ]
+progressText = [ "Speak with Red Dr. Dochteur and meet his assistant Marin." ]
+auto_deliver = true
+quest_id = "MQ_02_0170"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

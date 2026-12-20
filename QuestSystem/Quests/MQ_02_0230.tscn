@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0240.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0230" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Standing Stones"
+description = "Emerge into Green's Northern plains and locate the boss at the standing stones."
+startText = [ "Vast rolling plains stretch to the horizon. A stonehenge-like arrangement of standing stones dominates the landscape." ]
+progressText = [ "Explore the Green plains and locate the boss at the standing stones." ]
+auto_deliver = true
+quest_id = "MQ_02_0230"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0130.tscn" type="PackedScene" id=3]
+
+[node name="MQ_01_0120" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "A Small Test"
+description = "Assist Dr. Dochteur with a field experiment involving void energy."
+startText = [ "I need to observe your interaction with void energy before I send you into real danger. There's a small breach near my property." ]
+progressText = [ "Help the doctor with his field experiment." ]
+deliverText = [ "Fascinating. The void reacted to you differently than it does to me. You can handle what comes next." ]
+quest_id = "MQ_01_0120"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

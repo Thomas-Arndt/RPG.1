@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0100" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Marin's Errand"
+description = "Exchange research notes between Marin and Maren."
+startText = [ "If she's anything like me, she'll know what to do with this. Take my notes to your Maren." ]
+progressText = [ "Carry Marin's research notes to Maren and return with Maren's data." ]
+deliverText = [ "It's like reading my own thoughts in someone else's handwriting. Here — give her these in return." ]
+_reward_experience = 35
+quest_id = "SQ_02_0100"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

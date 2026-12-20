@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0230.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0220" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Old City's Heart"
+description = "Navigate the deepest chambers and discover a portal to the Green dimension."
+startText = [ "The inner sections are more dangerous — unstable structures, electrical traps." ]
+progressText = [ "Find a way through the old city to the other dimension." ]
+auto_deliver = true
+quest_id = "MQ_02_0220"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

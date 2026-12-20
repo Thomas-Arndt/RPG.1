@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="MQ_01_0160" instance=ExtResource( 1 )]
+title = "Into the Unknown"
+description = "Depart for the Coast region to face the first of the three threats."
+startText = [ "The Coast region is to the south. That's where the first of the three big problems is." ]
+progressText = [ "Travel to the Coast region." ]
+auto_deliver = true
+quest_id = "MQ_01_0160"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

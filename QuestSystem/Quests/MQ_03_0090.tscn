@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_03_0100.tscn" type="PackedScene" id=3]
+
+[node name="MQ_03_0090" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Taking Position"
+description = "Visit each rift site and confirm all teams are ready."
+startText = [ "Visit each rift site and confirm the teams are ready." ]
+progressText = [ "Confirm all three rift sites are ready." ]
+auto_deliver = true
+quest_id = "MQ_03_0090"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
