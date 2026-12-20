@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_01_0040" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Bitter Medicine"
+description = "Gather rare herbs from the forest for Dr. Dochteur's research."
+startText = [ "Three plants. One smells like copper, one has purple veins, one grows only in shadow." ]
+progressText = [ "Gather the 3 rare herbs from the forest." ]
+deliverText = [ "Yes, yes — the cellular structure is consistent with dimensional bleed. The energy follows patterns!" ]
+_reward_experience = 20
+quest_id = "SQ_01_0040"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

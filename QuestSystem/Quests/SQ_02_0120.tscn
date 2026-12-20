@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0120" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Water Table"
+description = "Coordinate Green scouts and Red engineers to establish a shared water source."
+startText = [ "We've found surface water, but we can't reach it from above. The underground people can dig — if someone shows them where." ]
+progressText = [ "Coordinate between Green scouts and Red engineers to establish a shared water source." ]
+deliverText = [ "Water from below and above, meeting in the middle. If that's not a sign, I don't know what is." ]
+_reward_experience = 50
+quest_id = "SQ_02_0120"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

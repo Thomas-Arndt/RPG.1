@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0080" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Counterpart's Garden"
+description = "Plant a Red civilian's carefully bred seeds on the Green surface."
+startText = [ "I've never seen open sky. These seeds... I've bred them for surface conditions I can only guess at. Would you plant them up there?" ]
+progressText = [ "Carry the seeds to the Green plains and plant them." ]
+deliverText = [ "You planted them? In real soil, under open sky? ...What does the sky look like?" ]
+_reward_experience = 35
+quest_id = "SQ_02_0080"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

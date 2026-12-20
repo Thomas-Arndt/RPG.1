@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0150" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Nomad's Map"
+description = "Help a desert nomad locate their buried supply caches after terrain shifts."
+startText = [ "I've lived in this desert for decades, but the ground shifted — literally. I can't find my own supply caches." ]
+progressText = [ "Help locate 3 buried supply caches in the desert." ]
+deliverText = [ "My whole life's work, buried under shifted sand. You've given it back to me." ]
+_reward_experience = 25
+quest_id = "SQ_02_0150"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

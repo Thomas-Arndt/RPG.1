@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0160.tscn" type="PackedScene" id=3]
+
+[node name="MQ_01_0150" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Preparations"
+description = "Help Maren collect void creature samples and gather supplies for the journey."
+startText = [ "I need void creature samples from a nearby infestation for my tracking research. Want to help?" ]
+progressText = [ "Help Maren collect void creature samples." ]
+deliverText = [ "Perfect. That's exactly what I needed. And here — supplies for your journey to the Coast." ]
+quest_id = "MQ_01_0150"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

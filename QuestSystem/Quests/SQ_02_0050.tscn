@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0050" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Supply and Demand"
+description = "Broker the first trade between Green and Red dimensions."
+startText = [ "We have food and textiles to spare, but we desperately need metal tools. I've heard there are people underground..." ]
+progressText = [ "Carry goods to a Red outpost and negotiate a trade." ]
+deliverText = [ "These tools are magnificent. You've opened something here — something bigger than a trade." ]
+_reward_experience = 35
+quest_id = "SQ_02_0050"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

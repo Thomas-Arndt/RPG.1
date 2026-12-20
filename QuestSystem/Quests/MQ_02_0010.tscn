@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0020.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0010" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Troubled Waters"
+description = "Arrive at the coastal settlement and learn about the crisis."
+startText = [ "The Coast is stunning but something is very wrong here." ]
+progressText = [ "Talk to the locals and learn about the coastal crisis." ]
+auto_deliver = true
+quest_id = "MQ_02_0010"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

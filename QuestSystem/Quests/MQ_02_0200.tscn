@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0210.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0200" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Earning Trust"
+description = "Receive military clearance to navigate the deep underground."
+startText = [ "You can fight. You care about our people. The professor says you can do something about the creature. I'm inclined to let you try." ]
+progressText = [ "Receive military clearance." ]
+auto_deliver = true
+quest_id = "MQ_02_0200"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

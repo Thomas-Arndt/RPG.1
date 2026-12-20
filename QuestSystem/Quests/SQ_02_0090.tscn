@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0090" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Historian's Request"
+description = "Record ancient wall inscriptions from the deep sections of the old city."
+startText = [ "I've mapped what I can reach, but the deep sections... I'm a scholar, not a fighter. These inscriptions could tell us everything." ]
+progressText = [ "Record 4 wall inscriptions from the deep sections of the old city." ]
+deliverText = [ "We're not the first to live like this. We may not be the last. But at least now we know." ]
+_reward_experience = 25
+quest_id = "SQ_02_0090"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

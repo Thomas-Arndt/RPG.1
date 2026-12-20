@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0070" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Tunnel Ventilation"
+description = "Fix a broken ventilation shaft in a Red residential tunnel section."
+startText = [ "The air in residential section 7 has been thin for weeks. Command says it's not life-threatening. Try telling that to the families breathing it." ]
+progressText = [ "Find and clear the ventilation blockage in the maintenance tunnels." ]
+deliverText = [ "You can hear it — that's fresh air. First time in weeks. The families down there... they'll sleep better tonight." ]
+_reward_experience = 25
+quest_id = "SQ_02_0070"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

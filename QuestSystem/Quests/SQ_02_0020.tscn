@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestSlayObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=3]
+
+[node name="SQ_02_0020" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Fisher's Catch"
+description = "Clear a remaining void creature from the offshore fishing grounds."
+startText = [ "Something's driven the fish away from the best grounds. I can't feed my family." ]
+progressText = [ "Accompany the fisher and clear the remaining void creature." ]
+deliverText = [ "The fish are coming back already. Take some — you've earned it." ]
+_reward_experience = 20
+quest_id = "SQ_02_0020"
+
+[node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+amount = 1
+target_to_slay = ExtResource( 3 )

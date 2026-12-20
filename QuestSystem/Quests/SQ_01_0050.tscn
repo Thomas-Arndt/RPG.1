@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_01_0050" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Lake Lights"
+description = "Investigate strange bioluminescent lights beneath the lake surface."
+startText = [ "Every night for a week now. Lights under the water — blue, green, shifting. Beautiful, honestly. But nothing natural does that." ]
+progressText = [ "Investigate the strange lights on the lake." ]
+deliverText = [ "So the lake isn't going to swallow us. That's good." ]
+_reward_experience = 15
+quest_id = "SQ_01_0050"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

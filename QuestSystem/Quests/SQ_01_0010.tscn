@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_01_0010" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Broken Fence"
+description = "Help the farmer repair damaged fences and round up escaped livestock."
+startText = [ "The tremors cracked every fence on the property. If you've got time, I could use a hand." ]
+progressText = [ "Repair the fence sections and round up the escaped livestock." ]
+deliverText = [ "You didn't have to do any of this. Consider this place a home whenever you need one." ]
+_reward_experience = 15
+quest_id = "SQ_01_0010"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

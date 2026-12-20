@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_01_0030" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Cartographer's Worry"
+description = "Survey trail markers to confirm the cartographer's fears about shifting terrain."
+startText = [ "The ground is moving. Not tremors — the land itself is shifting. I need someone to verify my markers." ]
+progressText = [ "Survey the 3 trail markers in the forest." ]
+deliverText = [ "My fears confirmed. But at least now we know. Here — an updated map with the corrected routes." ]
+_reward_experience = 15
+quest_id = "SQ_01_0030"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

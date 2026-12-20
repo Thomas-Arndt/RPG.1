@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0030" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Letters to Myself"
+description = "Carry a sealed letter from a Green coastal resident to their Red counterpart."
+startText = [ "What do you even say to yourself? 'Nice to meet me'? Please... take this to whoever I am on the other side." ]
+progressText = [ "Deliver the letter to the Red counterpart and return with their response." ]
+deliverText = [ "They wrote back? Let me see... oh. Oh my." ]
+_reward_experience = 30
+quest_id = "SQ_02_0030"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

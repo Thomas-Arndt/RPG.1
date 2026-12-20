@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_02_0130" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Recipe Exchange"
+description = "Broker a recipe exchange between a Green camp cook and a Red tunnel cook."
+startText = [ "We have all this dried fruit but no way to preserve meat. The underground people must have techniques." ]
+progressText = [ "Broker a recipe exchange between the Green camp cook and the Red tunnel cook." ]
+deliverText = [ "Mineral salt curing! Brilliant! And they want our fruit preservation method? Fair trade." ]
+_reward_experience = 50
+quest_id = "SQ_02_0130"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

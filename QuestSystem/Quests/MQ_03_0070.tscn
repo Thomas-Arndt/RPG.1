@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_03_0080.tscn" type="PackedScene" id=3]
+
+[node name="MQ_03_0070" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Bridging the Gap"
+description = "Facilitate the first direct meeting between Maren and Marin."
+startText = [ "Maren and Marin need to meet. You're the bridge." ]
+progressText = [ "Facilitate the first meeting between Green and Red representatives." ]
+auto_deliver = true
+quest_id = "MQ_03_0070"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

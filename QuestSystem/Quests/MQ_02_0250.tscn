@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="MQ_02_0250" instance=ExtResource( 1 )]
+title = "Standing on Both Sides"
+description = "Explore the Northern plains, reconnect with allies, and report to Maren."
+startText = [ "The boss is gone. The standing stones are quiet. You are alone on the plains." ]
+progressText = [ "Find your way back and report to Maren." ]
+deliverText = [ "Two down, one to go. Tell me everything about the Red underground." ]
+quest_id = "MQ_02_0250"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

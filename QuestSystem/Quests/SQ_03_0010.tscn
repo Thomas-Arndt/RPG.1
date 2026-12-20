@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_03_0010" instance=ExtResource( 1 )]
+quest_type = 1
+title = "The Joint Expedition"
+description = "Map a mountain passage by connecting above-ground and underground routes."
+startText = [ "A Green guide climbs above, a Red surveyor explores below. You connect the two halves." ]
+progressText = [ "Map the mountain passage by connecting above and below." ]
+deliverText = [ "A route that neither side could have found alone. This is what the alliance looks like." ]
+_reward_experience = 60
+quest_id = "SQ_03_0010"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

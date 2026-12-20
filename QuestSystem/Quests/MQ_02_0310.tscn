@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestSlayObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0310" instance=ExtResource( 1 )]
+title = "The Third Reckoning"
+description = "Defeat the third and final inter-versal boss in the desert."
+startText = [ "The creature exists across both dimensions simultaneously." ]
+progressText = [ "Defeat the third inter-versal boss." ]
+auto_deliver = true
+quest_id = "MQ_02_0310"
+
+[node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+amount = 1
+target_to_slay = ExtResource( 3 )

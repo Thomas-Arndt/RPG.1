@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0100.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0090" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Forging Ahead"
+description = "Gather Red dimension materials and craft new equipment via Fabio."
+startText = [ "Fabrication subsystem partially restored. Metalworking recipes now available." ]
+progressText = [ "Gather materials and craft new equipment." ]
+auto_deliver = true
+quest_id = "MQ_02_0090"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

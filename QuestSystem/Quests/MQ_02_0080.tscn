@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0090.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0080" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Through the Looking Glass"
+description = "Emerge in the Red dimension and explore the hostile landscape."
+startText = [ "Everything is different here. The air burns. The sky is wrong." ]
+progressText = [ "Explore the Red dimension and locate the boss." ]
+auto_deliver = true
+quest_id = "MQ_02_0080"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

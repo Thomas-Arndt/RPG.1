@@ -1,0 +1,19 @@
+extends "res://CutScenes/Controllers/CutSceneController.gd"
+
+
+func package_choreography():
+	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
+
+	register_actor("player", {"is_player": true})
+	# TODO: Set reference for elder
+	# register_actor("elder", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
+
+	c_enter("player", player_pos)
+	# TODO: Position elder
+	# c_enter("elder", player_pos + Vector2(20, 0))
+
+	c_dialogue(["Tremors, blobs, missing people...", "You should speak with someone who knows about strange happenings."], "Elder")
+
+	# c_exit("elder")
+	c_release_player()
+	c_release("player")

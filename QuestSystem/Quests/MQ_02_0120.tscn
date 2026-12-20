@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="MQ_02_0120" instance=ExtResource( 1 )]
+title = "The Doctor's Breakthrough"
+description = "Bring Fabio's data to Dr. Dochteur for analysis."
+startText = [ "The void traversal readings could be significant. Take them to the doctor." ]
+progressText = [ "Bring Fabio's data to Dr. Dochteur." ]
+deliverText = [ "Everyone has a counterpart. When you do meet them... pay attention." ]
+quest_id = "MQ_02_0120"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

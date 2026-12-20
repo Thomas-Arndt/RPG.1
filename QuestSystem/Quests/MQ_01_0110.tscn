@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0120.tscn" type="PackedScene" id=3]
+
+[node name="MQ_01_0110" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "The Nature of Things"
+description = "Listen to Dr. Dochteur's explanation of the multiverse and the crisis."
+startText = [ "Sit down. This is going to take a moment to explain." ]
+progressText = [ "Listen to what the doctor has to say." ]
+auto_deliver = true
+quest_id = "MQ_01_0110"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

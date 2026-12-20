@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestSlayObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=3]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0250.tscn" type="PackedScene" id=4]
+
+[node name="MQ_02_0240" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 4 ) ]
+title = "The Second Reckoning"
+description = "Defeat the second inter-versal boss among the ancient standing stones."
+startText = [ "The creature occupies the stone circle. Void energy arcs between the monoliths." ]
+progressText = [ "Defeat the second inter-versal boss." ]
+auto_deliver = true
+quest_id = "MQ_02_0240"
+
+[node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+amount = 1
+target_to_slay = ExtResource( 3 )

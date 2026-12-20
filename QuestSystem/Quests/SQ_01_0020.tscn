@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+
+[node name="SQ_01_0020" instance=ExtResource( 1 )]
+quest_type = 1
+title = "Root Cellar Rot"
+description = "Investigate why void blobs keep returning to a shopkeeper's cellar."
+startText = [ "Every time I clear the cellar, more come back. There's something down there." ]
+progressText = [ "Investigate the cellar and find the source of the blob infestation." ]
+deliverText = [ "No more blobs in the cheese! Thank you!" ]
+_reward_experience = 15
+quest_id = "SQ_01_0020"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

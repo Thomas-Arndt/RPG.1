@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
+[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Quests/MQ_02_0040.tscn" type="PackedScene" id=3]
+
+[node name="MQ_02_0030" instance=ExtResource( 1 )]
+next_quests = [ ExtResource( 3 ) ]
+title = "Into the Deep Wood"
+description = "Scout the route toward the boss creature's location."
+startText = [ "The creature is somewhere inland, in territory we've been avoiding. If you're going after it, you'll need to scout the route." ]
+progressText = [ "Scout the route toward the boss creature." ]
+auto_deliver = true
+quest_id = "MQ_02_0030"
+
+[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
