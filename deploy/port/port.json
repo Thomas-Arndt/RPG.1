@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "RPG.1",
+  "items": [
+    "game.pck"
+  ],
+  "attr": {
+    "title": "RPG.1",
+    "desc": "2D action RPG - dual-dimension world",
+    "porter": "",
+    "inst": "Place game.pck in this folder. Requires Godot 3.x runtime via PortMaster.",
+    "genres": ["rpg", "action"],
+    "image": {},
+    "rtr": false,
+    "runtime": "godot3"
+  }
+}

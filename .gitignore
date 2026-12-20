@@ -2,3 +2,6 @@
 Saves
 export_presets.cfg
 CutScenes/Controllers/.*.swp
+deploy/deploy.conf
+build/
+logs/

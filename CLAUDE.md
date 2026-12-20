@@ -66,6 +66,19 @@ Godot 3.x (GDScript) 2D action RPG set in a dual-dimension world (Red/Green) wit
 
 1-World, 2-Player, 3-HurtBoxes, 4-HitBoxes, 5-Enemies, 6-Boundaries, 7-Interactive, 8-PushObjects, 9-PlayerBarriers, 10-EnemyBarriers
 
+### Device Deployment (RG35XX+)
+
+The game can be deployed to an Anbernic RG35XX+ handheld over SSH/WiFi.
+
+- `deploy/deploy.conf.example` — copy to `deploy/deploy.conf` (gitignored) and fill in device IP, paths
+- `deploy/deploy.sh` — exports PCK and pushes to device via rsync
+- `deploy/getlog.sh` — pulls the game's log file from the device for debugging
+- `deploy/setup-device.sh` — first-time setup: creates port folder, copies launch script, runs initial deploy
+- `deploy/port/` — PortMaster launch script and port.json (copied to device during setup)
+- Godot CLI: `/Applications/Godot.app/Contents/MacOS/Godot` (3.4.4)
+
+**After code changes:** run `./deploy/deploy.sh` to push. The user tests on the device manually. If they report a problem, run `./deploy/getlog.sh` and read `logs/device.log`.
+
 ## Conventions
 
 - Item definitions are `Resource` (`.tres`) files in `Inventory/Items/`.
