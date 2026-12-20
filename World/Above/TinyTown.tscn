@@ -402,6 +402,11 @@ speaker_name = "Loni Jaro"
 quest_reference = ExtResource( 34 )
 speaker_name = "Loni Jaro"
 
+[node name="GiveQuestAction2" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="4" instance=ExtResource( 21 )]
+quest_reference = ExtResource( 35 )
+speaker_name = "Loni Jaro"
+active = false
+
 [node name="Dale" parent="YSort/NPCs" instance=ExtResource( 23 )]
 position = Vector2( 219, -80 )
 is_stationary = true
