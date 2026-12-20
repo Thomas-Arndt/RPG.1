@@ -1,12 +1,16 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_dialogue(["The nexus point. The central convergence.", "The shadow doctor is waiting."], "Shadow Doctor")
-	c_give_quest(preload("res://QuestSystem/Quests/MQ_03_0100.tscn"), "Shadow Doctor")
+
+	# TODO: Add dialogue for: Shadow doctor waiting at nexus
+
+	c_give_quest(preload("res://QuestSystem/Quests/MQ_03_0100.tscn"), "")
+
 	c_release_player()
 	c_release("player")

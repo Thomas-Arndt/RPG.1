@@ -1,12 +1,21 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+	# TODO: Set reference for maren
+	# register_actor("maren", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_dialogue(["The void traversal readings could be significant.", "Head north to the doctor's clearing. He'll want to see Fabio's data."], "Maren")
-	c_give_quest(preload("res://QuestSystem/Quests/MQ_02_0120.tscn"), "Maren")
+	# TODO: Position maren
+	# c_enter("maren", player_pos + Vector2(20, 0))
+
+	c_dialogue(["The void traversal readings could be significant.", "Take them to the doctor."], "Maren")
+
+	c_give_quest(preload("res://QuestSystem/Quests/MQ_02_0120.tscn"), "")
+
+	# c_exit("maren")
 	c_release_player()
 	c_release("player")

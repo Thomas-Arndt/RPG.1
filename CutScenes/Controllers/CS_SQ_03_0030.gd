@@ -1,12 +1,16 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_dialogue(["Visit the people who matter."], "PC")
-	c_give_quest(preload("res://QuestSystem/Quests/SQ_03_0030.tscn"), "PC")
+
+	# TODO: Add dialogue for: Visit the people who matter before the end
+
+	c_give_quest(preload("res://QuestSystem/Quests/SQ_03_0030.tscn"), "")
+
 	c_release_player()
 	c_release("player")

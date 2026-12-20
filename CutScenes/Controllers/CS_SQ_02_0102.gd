@@ -1,12 +1,21 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+	# TODO: Set reference for marin
+	# register_actor("marin", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_deliver_quest(preload("res://QuestSystem/Quests/SQ_02_0100.tscn"), "Marin")
-	c_dialogue(["She uses a different notation system but the conclusions are identical.", "Tell her I said her sample methodology is acceptable."], "Marin")
+	# TODO: Position marin
+	# c_enter("marin", player_pos + Vector2(20, 0))
+
+	c_dialogue(["Tell her I said her sample methodology is acceptable."], "Marin")
+
+	c_deliver_quest(preload("res://QuestSystem/Quests/SQ_02_0100.tscn"), "")
+
+	# c_exit("marin")
 	c_release_player()
 	c_release("player")

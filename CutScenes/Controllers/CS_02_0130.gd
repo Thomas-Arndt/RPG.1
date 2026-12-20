@@ -1,12 +1,21 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+	# TODO: Set reference for doctor
+	# register_actor("doctor", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_dialogue(["The second boss is anchored near the city region. Head east through A12.", "The T-junction leads north to the city."], "Dr. Dochteur")
-	c_give_quest(preload("res://QuestSystem/Quests/MQ_02_0130.tscn"), "Dr. Dochteur")
+	# TODO: Position doctor
+	# c_enter("doctor", player_pos + Vector2(20, 0))
+
+	c_dialogue(["The second boss is anchored near the city region, east of here."], "Dr. Dochteur")
+
+	c_give_quest(preload("res://QuestSystem/Quests/MQ_02_0130.tscn"), "")
+
+	# c_exit("doctor")
 	c_release_player()
 	c_release("player")

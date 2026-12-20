@@ -1,11 +1,19 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
-	# TODO: Position actors when placed in scene
+
 	register_actor("player", {"is_player": true})
+	# TODO: Set reference for maren
+	# register_actor("maren", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
+
 	c_enter("player", player_pos)
-	c_wait(0.5)
-	c_dialogue(["It's like reading my own thoughts in someone else's handwriting.", "She formats data the way I do. She reaches the same conclusions.", "Is she... what is she like?"], "Maren")
+	# TODO: Position maren
+	# c_enter("maren", player_pos + Vector2(20, 0))
+
+	c_dialogue(["It's like reading my own thoughts in someone else's handwriting."], "Maren")
+
+	# c_exit("maren")
 	c_release_player()
 	c_release("player")
