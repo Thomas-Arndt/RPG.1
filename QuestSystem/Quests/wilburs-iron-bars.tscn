@@ -7,6 +7,7 @@
 [ext_resource path="res://QuestSystem/EnvironmentRewards/ChangeNodeProperty.tscn" type="PackedScene" id=5]
 
 [node name="wilburs-iron-bars" instance=ExtResource( 2 )]
+quest_type = 1
 title = "Wilbur's Iron Bars"
 description = "Convince Wilbur to give you the iron bars."
 startText = [ "You again? What will it take to get you to leave me alone?", "You need some iron bars to make a pickaxe, you say? Bob told you I had some, huh?", "If that's what it takes, you can have them! They won't do you much good though.", "You'll still need to  go through the forest and face all of those monsters." ]

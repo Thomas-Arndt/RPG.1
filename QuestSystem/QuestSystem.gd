@@ -7,6 +7,8 @@ onready var delivered_quests = $Delivered
 
 func _ready():
 	_validate_quest_ids()
+	PlayerStats.connect("player_level_changed", self, "_on_prerequisites_changed")
+	SignalBus.connect("TriggerFromItemReceived", self, "_on_prerequisites_changed")
 
 func reset():
 	for quest in active_quests.get_children():
@@ -51,9 +53,25 @@ func get_available_quests() -> Array:
 func is_available(reference: Quest) -> bool:
 	return available_quests.find(reference) != null
 	
+func evaluate_prerequisites(quest: Quest) -> bool:
+	for prereq in quest.prerequisites:
+		if prereq is QuestPrerequisite and not prereq.evaluate():
+			return false
+	return true
+
+func get_startable_quests() -> Array:
+	var result = []
+	for quest in available_quests.get_children():
+		if evaluate_prerequisites(quest):
+			result.append(quest)
+	return result
+
 func start(reference: Quest):
 	var quest: Quest = available_quests.find(reference)
 	if quest != null:
+		if not evaluate_prerequisites(quest):
+			push_warning("Quest '%s' prerequisites not met, cannot start" % quest.quest_id)
+			return
 		quest.connect("completed", self, "_on_Quest_completed", [quest])
 		available_quests.remove_child(quest)
 		active_quests.add_child(quest)
@@ -77,8 +95,60 @@ func deliver(quest: Quest):
 	Inventory.change_gold(rewards.gold)
 	for item in rewards.items:
 		Inventory.pick_up_item(item.item, item.quantity)
+	_on_quest_delivered(quest)
 	SaveManager.mark_dirty("quest_system")
 	SaveManager.mark_dirty("scene")
+
+func _on_quest_delivered(quest: Quest, _visited: Dictionary = {}) -> void:
+	if _visited.has(quest.quest_id):
+		return
+	_visited[quest.quest_id] = true
+
+	_advance_chain(quest)
+	_check_parent_completion(quest, _visited)
+
+func _advance_chain(quest: Quest) -> void:
+	for scene in quest.next_quests:
+		if scene == null:
+			continue
+		var next = find_by_scene(scene)
+		if next == null:
+			push_warning("next_quest scene not found in QuestSystem: " + scene.resource_path)
+			continue
+		if next.get_parent() != available_quests:
+			continue
+		SignalBus.call_deferred("emit_signal", "quest_available", next)
+
+func _check_parent_completion(quest: Quest, visited: Dictionary) -> void:
+	if quest.parent_quest == null:
+		return
+	var parent = find_by_scene(quest.parent_quest)
+	if parent == null:
+		push_warning("parent_quest not found in QuestSystem: " + quest.parent_quest.resource_path)
+		return
+	if parent.get_parent() == delivered_quests:
+		return
+	var parent_path = quest.parent_quest.resource_path
+	var all_children_delivered = true
+	for container in [available_quests, active_quests, completed_quests, delivered_quests]:
+		for q in container.get_children():
+			if q.parent_quest != null and q.parent_quest.resource_path == parent_path and q != parent:
+				if q.get_parent() != delivered_quests:
+					all_children_delivered = false
+					break
+		if not all_children_delivered:
+			break
+	if all_children_delivered:
+		if parent.get_parent() == active_quests:
+			active_quests.remove_child(parent)
+			completed_quests.add_child(parent)
+		if parent.get_parent() == completed_quests:
+			deliver(parent)
+
+func _on_prerequisites_changed(_value = null) -> void:
+	for quest in available_quests.get_children():
+		if not quest.prerequisites.empty() and evaluate_prerequisites(quest):
+			SignalBus.call_deferred("emit_signal", "quest_available", quest)
 
 func get_quest_log():
 	var quest_log : Array = []

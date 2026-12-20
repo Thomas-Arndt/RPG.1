@@ -5,6 +5,7 @@
 [ext_resource path="res://QuestSystem/EnvironmentRewards/UpdateSaveProperty.tscn" type="PackedScene" id=3]
 
 [node name="0060-go-meet-dr" instance=ExtResource( 1 )]
+quest_type = 1
 title = "Seek The Doctor"
 description = "Jimbo says there is a man who might have some idea of what is going on. Go find him."
 startText = [ "Thank you again for helping us all in the caves. I'm not sure what we would have done without you.", "You should probably go see the Doc in West Lake town. He knows a lot about odd things. Maybe he knows what is going on.", "You seem capable. You should probably go see if they could use any help figuring this all out.", "Head South through the forest, and then west from there to find West Lake Town." ]

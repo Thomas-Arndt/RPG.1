@@ -5,6 +5,7 @@
 [ext_resource path="res://Inventory/Items/Tools/PickAxe.tres" type="Resource" id=3]
 
 [node name="bob-asks-for-help-at-cave-ca" instance=ExtResource( 1 )]
+quest_type = 1
 title = "With the Right Tools"
 description = "Now that you have a pickaxe, you should return to Bob for further directions."
 progressText = [ "Let me know if you are able to put together a pickaxe, and I can tell you how to get to the cave." ]

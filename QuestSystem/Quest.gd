@@ -9,6 +9,8 @@ onready var objectives = $Objectives
 onready var _reward_items: Node = $ItemRewards
 onready var _environment_rewards: Node = $EnvironmentRewards
 
+enum QuestType { MAIN, SIDE }
+
 export var title: String
 export var description: String
 export (Array, String) var startText
@@ -16,6 +18,11 @@ export (Array, String) var progressText
 export (Array, String)  var deliverText
 export var is_multiple_quest_part: bool = false
 export (bool) var auto_deliver = false
+
+export (QuestType) var quest_type: int = QuestType.MAIN
+export (Array, PackedScene) var next_quests: Array = []
+export var parent_quest: PackedScene
+export (Array, Resource) var prerequisites: Array = []
 
 export var _reward_experience: int
 export var _reward_gold: int
@@ -82,6 +89,7 @@ func save() -> Dictionary:
 		"parent" : get_parent().get_path(),
 		"name" : get_name(),
 		"active": active,
+		"quest_type": quest_type,
 		"slay_objective_amounts": slay_objectives_amounts,
 		"fabricate_objective_amounts": fabricate_objective_amounts,
 		"completed_objectives": completed_objectives,
