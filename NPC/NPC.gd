@@ -168,7 +168,7 @@ func quest_status():
 			if action is CompletedQuestAction and QuestSystem.completed_quests.find(action.quest_reference.instance()) != null and action.hasAllRequiredItems(QuestSystem.completed_quests.find(action.quest_reference.instance())):
 				quest_bubble.region_rect.position = Vector2(48, 128)
 				return
-			elif action is CompleteMultipleQuestAction and QuestSystem.completed_quests.find(action.main_quest_reference.instance()) != null:
+			elif action is CompleteMultipleQuestAction and action.all_quests_delivered():
 				quest_bubble.region_rect.position = Vector2(48, 128)
 				return
 			elif action is GiveQuestAction and QuestSystem.available_quests.find(action.quest_reference.instance()) != null:
@@ -177,8 +177,7 @@ func quest_status():
 			elif action is GiveMultipleQuestAction and QuestSystem.available_quests.find(action.main_quest_reference.instance()) != null:
 				quest_bubble.region_rect.position = Vector2(32, 128)
 				return
-		else:
-			quest_bubble.region_rect.position = Vector2(128, 128)
+	quest_bubble.region_rect.position = Vector2(128, 128)
 
 func apply_base_sprite():
 	match skin_tone:

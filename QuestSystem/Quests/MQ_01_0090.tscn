@@ -2,7 +2,7 @@
 
 [ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
 [ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
-[ext_resource path="res://QuestSystem/Quests/rescue-the-miners-in-cave-ca.tscn" type="PackedScene" id=3]
+[ext_resource path="res://QuestSystem/Quests/rescue-people-trapped-in-cave-ca.tscn" type="PackedScene" id=3]
 
 [node name="MQ_01_0090" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 3 ) ]
@@ -10,5 +10,6 @@ title = "Journey to Orrelsbad Cavern"
 description = "According to Loni, if we head West and North, we should find the entrance to Orrelsbad Cavern. Now that we have a iron pickaxe, maybe there's something we can do to help the villagers."
 startText = [ "The path is not often travelled, just head West and North, and you should find it." ]
 progressText = [ "Remember to head West and North, and you should find the entrance to Orrelsbad Cavern." ]
+deliverText = [ "You made it! This is Orrelsbad Cavern. The townsfolk are trapped deeper inside.", "Talk to me again and I'll fill you in on the situation." ]
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

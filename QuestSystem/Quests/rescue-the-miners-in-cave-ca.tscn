@@ -9,7 +9,7 @@ quest_type = 1
 next_quests = [ ExtResource( 3 ) ]
 title = "Help the Miners"
 description = "Bob send you to help the miners in the cave to the east and north."
-startText = [ "Now that you have that, you should be able to clear the entrance to the cave where the people are trapped.", "Just head out of town and then travel West and North until you reach the cave.", "There was some weird stuff going on in that cave when the collapse occurred. Be careful..." ]
+startText = [ "Thank goodness you're here! The cave collapsed and some of my friends are trapped deeper inside.", "If you can find a way to clear the debris blocking the path, we might be able to reach them.", "Be careful though, there's been some strange things lurking in these tunnels..." ]
 progressText = [ "Remember, the cave is to the east and north." ]
 deliverText = [ "You were able to clear the debris blocking the cage!?!" ]
 

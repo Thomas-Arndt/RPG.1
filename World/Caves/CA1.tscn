@@ -200,26 +200,17 @@ parameters/playback = SubResource( 4 )
 quest_reference = ExtResource( 32 )
 speaker_name = "Jimbo"
 
-[node name="GiveQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="1" instance=ExtResource( 33 )]
-quest_reference = ExtResource( 31 )
-speaker_name = "Jimbo"
-active = false
-
-[node name="GiveMultipleQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="2" instance=ExtResource( 28 )]
+[node name="GiveMultipleQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="1" instance=ExtResource( 28 )]
 main_quest_reference = ExtResource( 30 )
 quest_references = [ ExtResource( 25 ), ExtResource( 27 ), ExtResource( 26 ) ]
 speaker_name = "Jimbo"
 active = false
 
-[node name="CompleteMultipleQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="3" instance=ExtResource( 22 )]
+[node name="CompleteMultipleQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="2" instance=ExtResource( 22 )]
 sub_quest_references = [ ExtResource( 25 ), ExtResource( 27 ), ExtResource( 26 ) ]
 main_quest_reference = ExtResource( 30 )
 speaker_name = "Jimbo"
 deliver_text = [ "You found everyone! Thank you so much for helping us!", "Come find me at the village before you head out on your travels.", "What do you mean, \"What do you mean by travels\"? You're able to defend yourself against these monsters.", "Of course you gotta go out and do what you can to help fix things! ", "I might be able to get some information that will help you out on your journey. See you at the village! Bye!" ]
-
-[node name="CompletedQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="4" instance=ExtResource( 29 )]
-quest_reference = ExtResource( 31 )
-speaker_name = "Jimbo"
 
 [node name="NPC2" parent="YSort/NPCs" index="1" instance=ExtResource( 23 )]
 position = Vector2( -191, 705 )
