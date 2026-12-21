@@ -2,18 +2,25 @@
 # Copy this to deploy.conf and fill in your device details.
 # deploy.conf is gitignored — it stays local to your machine.
 
+# --- SD card deploy (recommended for RG35XX+ without WiFi) ---
+# Mount path of the device's storage SD card on your Mac
+# Check /Volumes/ after inserting the card
+SD_VOLUME="/Volumes/NO NAME"
+
+# --- SSH deploy (for devices with WiFi) ---
 # Device SSH connection (user@ip or user@hostname)
-DEVICE="root@192.168.1.50"
+# DEVICE="root@192.168.1.50"
 
 # Path to the port folder on the device's SD card
 # muOS example:  /mnt/sdcard/ports/RPG1
 # Knulli example: /userdata/ports/RPG1
-REMOTE_DIR="/mnt/sdcard/ports/RPG1"
+# REMOTE_DIR="/mnt/sdcard/ports/RPG1"
 
 # Path to the game's log file on the device
 # Your launch script should redirect output here
-REMOTE_LOG="/mnt/sdcard/ports/RPG1/log.txt"
+# REMOTE_LOG="/mnt/sdcard/ports/RPG1/log.txt"
 
+# --- Common ---
 # Godot executable path (macOS default shown)
 GODOT="/Applications/Godot.app/Contents/MacOS/Godot"
 
