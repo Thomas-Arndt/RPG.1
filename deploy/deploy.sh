@@ -14,8 +14,6 @@ fi
 source "$CONF"
 
 # Validate config
-: "${DEVICE:?Set DEVICE in deploy.conf}"
-: "${REMOTE_DIR:?Set REMOTE_DIR in deploy.conf}"
 : "${GODOT:?Set GODOT in deploy.conf}"
 : "${EXPORT_PRESET:?Set EXPORT_PRESET in deploy.conf}"
 
@@ -31,8 +29,20 @@ echo "=== Exporting PCK ==="
 cd "$PROJECT_DIR"
 "$GODOT" --no-window --export-pack "$EXPORT_PRESET" "$BUILD_DIR/game.pck"
 
-echo "=== Pushing to device ==="
-rsync -avz --progress "$BUILD_DIR/game.pck" "$DEVICE:$REMOTE_DIR/"
-
-echo ""
-echo "Done. Launch the game from the Ports menu on the device."
+echo "=== Deploying ==="
+if [ -n "${SD_VOLUME:-}" ] && [ -d "$SD_VOLUME" ]; then
+  SD_DIR="$SD_VOLUME/ports/RPG1"
+  mkdir -p "$SD_DIR"
+  cp "$BUILD_DIR/game.pck" "$SD_DIR/"
+  echo ""
+  echo "Copied to SD card at $SD_DIR/game.pck"
+  echo "Eject the card, insert in device TF2 slot, and launch from Ports menu."
+elif [ -n "${DEVICE:-}" ] && [ -n "${REMOTE_DIR:-}" ]; then
+  rsync -avz --progress "$BUILD_DIR/game.pck" "$DEVICE:$REMOTE_DIR/"
+  echo ""
+  echo "Pushed to device. Launch the game from the Ports menu."
+else
+  echo ""
+  echo "ERROR: Set SD_VOLUME (SD card path) or DEVICE+REMOTE_DIR (SSH) in deploy.conf"
+  exit 1
+fi
