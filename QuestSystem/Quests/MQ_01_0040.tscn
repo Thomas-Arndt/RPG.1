@@ -8,12 +8,13 @@
 [node name="MQ_01_0040" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 4 ) ]
 title = "Familiar Unfamiliar"
-description = "Help a townsperson deal with void blobs infesting their property."
-startText = [ "These blob creatures have infested my root cellar. Can you help clear them out?" ]
-progressText = [ "Clear the void blobs from the resident's property." ]
-deliverText = [ "Thank you! I don't know what those things are, but at least they're gone now." ]
+description = "Defeat the void blobs attacking TinyTown."
+startText = [ "Wait — do you hear that? Those are shouts! Something is happening outside!" ]
+progressText = [ "Defeat the void blobs in TinyTown." ]
+deliverText = [ "You handled yourself well out there. Those creatures... they come from the rifts.", "I fear this is only the beginning. We need to find out what is causing them." ]
 quest_id = "MQ_01_0040"
 
 [node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
 amount = 5
 target_to_slay = ExtResource( 3 )
+completion_signal_code = "start_brynn_post_combat"

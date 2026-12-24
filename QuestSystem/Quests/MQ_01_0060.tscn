@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
 [ext_resource path="res://QuestSystem/Objectives/QuestSlayObjective.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Enemies/Bat.tscn" type="PackedScene" id=3]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0070.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=5]
 
 [node name="MQ_01_0060" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 4 ) ]
@@ -15,5 +16,9 @@ deliverText = [ "The road's open! Thank you. Be careful further in — there mig
 quest_id = "MQ_01_0060"
 
 [node name="QuestSlayObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
-amount = 7
+amount = 5
 target_to_slay = ExtResource( 3 )
+
+[node name="QuestSlayObjective2" parent="Objectives" index="1" instance=ExtResource( 2 )]
+amount = 2
+target_to_slay = ExtResource( 5 )

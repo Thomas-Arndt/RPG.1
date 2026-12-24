@@ -8,9 +8,8 @@
 next_quests = [ ExtResource( 3 ) ]
 title = "First Light"
 description = "Reach the nearest settlement and speak with the first NPC."
-startText = [ "Head down the road toward that farm. Someone there might be able to help." ]
-progressText = [ "I should talk to the farmer." ]
-deliverText = [ "Head down the road. TinyTown's not far. Maybe someone there can help you." ]
+startText = [ "You look like you've been through something rough. Name's Beni.", "Listen, I'd help more but these tremors have torn up my fences and strange creatures keep showing up.", "Head down the road. TinyTown's not far. Maybe someone there can help you." ]
+auto_deliver = true
 quest_id = "MQ_01_0020"
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

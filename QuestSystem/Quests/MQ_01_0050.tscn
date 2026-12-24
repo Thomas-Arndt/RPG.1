@@ -7,10 +7,10 @@
 [node name="MQ_01_0050" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 3 ) ]
 title = "Not My Concern"
-description = "Learn about Dr. Dochteur and decide to seek him out."
-startText = [ "There's an eccentric researcher who lives deep in the forest. Studies dimensions or something. Most folks think he's cracked." ]
-progressText = [ "I should ask around about this Dr. Dochteur." ]
-auto_deliver = true
+description = "Find Dr. Dochteur deep in the forest."
+startText = [ "There's an eccentric researcher who lives deep in the forest. Studies dimensions or something. Most folks think he's cracked.", "If anyone can explain what's happening, it might be him. Seek out Dr. Dochteur." ]
+progressText = [ "Find Dr. Dochteur deep in the forest." ]
+deliverText = [ "You look like you can handle yourself. The road ahead is overrun with those blob creatures. We've been trying to clear it but we're outmatched.", "Any help you can give would be appreciated. Clear the creatures out and we can all move on." ]
 quest_id = "MQ_01_0050"
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

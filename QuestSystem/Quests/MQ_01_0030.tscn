@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://QuestSystem/Quest.tscn" type="PackedScene" id=1]
-[ext_resource path="res://QuestSystem/Objectives/QuestInteractObjective.tscn" type="PackedScene" id=2]
+[ext_resource path="res://QuestSystem/Objectives/QuestTalkObjective.tscn" type="PackedScene" id=2]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0040.tscn" type="PackedScene" id=3]
 
 [node name="MQ_01_0030" instance=ExtResource( 1 )]
@@ -10,7 +10,10 @@ title = "The Wrong World"
 description = "Explore TinyTown and talk to multiple residents to learn what is happening."
 startText = [ "Explore TinyTown and talk to the residents. Learn what's happening here." ]
 progressText = [ "I should talk to more people in town." ]
-deliverText = [ "You should speak with someone who knows about these strange happenings." ]
+deliverText = [ "You've heard enough to know something is very wrong here. Find someone in charge." ]
 quest_id = "MQ_01_0030"
 
-[node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+[node name="QuestTalkObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]
+required_count = 3
+completion_dialogue = PoolStringArray( "Something is very wrong here. I should find whoever is in charge.", "The villagers mentioned Elder Brynn. Her hut is on the right side of the village." )
+door_signal_code = "open_elder_hut"
