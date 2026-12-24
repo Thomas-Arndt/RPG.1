@@ -18,9 +18,10 @@ func _ready():
 	remove_emitter.signal_code = str(signal_code)
 	remove_receiver.signal_code = str(signal_code)
 	
-func open_door():
+func open_door(_arg = null):
 	is_open = true
 	match_dimension(WorldStats.DIMENSION)
+	SaveManager.mark_dirty("scene")
 
 func close_door():
 	is_open = false

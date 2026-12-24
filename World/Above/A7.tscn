@@ -440,14 +440,6 @@ exit_direction = Vector2( 0, -1 )
 [node name="CollisionShape2D" parent="SceneLinks/Hut3" index="0"]
 shape = SubResource( 5 )
 
-[node name="HutDochteur" parent="SceneLinks" instance=ExtResource( 5 )]
-position = Vector2( -401, -462 )
-destination_reference = "res://World/Above/Houses/WestLakeTown/HutDochteur.tscn"
-exit_location = Vector2( 157, 170 )
-exit_direction = Vector2( 0, -1 )
-
-[node name="CollisionShape2D" parent="SceneLinks/HutDochteur" index="0"]
-shape = SubResource( 6 )
 
 [node name="TownHut" parent="SceneLinks" instance=ExtResource( 5 )]
 position = Vector2( -297, 307 )
@@ -495,7 +487,6 @@ speaker = "Guard"
 [editable path="SceneLinks/Hut1"]
 [editable path="SceneLinks/Hut2"]
 [editable path="SceneLinks/Hut3"]
-[editable path="SceneLinks/HutDochteur"]
 [editable path="SceneLinks/TownHut"]
 [editable path="CutScenes/CutSceneTrigger"]
 [editable path="CutScenes/CutSceneTrigger2"]

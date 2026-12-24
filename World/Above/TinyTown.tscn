@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=2]
+[gd_scene load_steps=65 format=2]
 
 [ext_resource path="res://World/Objects/Buildings/Hut.tscn" type="PackedScene" id=1]
 [ext_resource path="res://World/Objects/Buildings/HutDoor.tscn" type="PackedScene" id=2]
@@ -11,7 +11,6 @@
 [ext_resource path="res://NPC/NPCs/Bill.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Utils/Overlap/SceneLink.tscn" type="PackedScene" id=10]
 [ext_resource path="res://World/Objects/Plants/Shrub.tscn" type="PackedScene" id=11]
-[ext_resource path="res://World/Objects/Signs/InformationBoard.tscn" type="PackedScene" id=12]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0040.tscn" type="PackedScene" id=13]
 [ext_resource path="res://World/AreaUtils/Area.gd" type="Script" id=14]
 [ext_resource path="res://Utils/Actions/CompletedQuestAction.tscn" type="PackedScene" id=15]
@@ -32,6 +31,15 @@
 [ext_resource path="res://NPC/NPCs/BaseNPCSpriteSheet.png" type="Texture" id=31]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0080.tscn" type="PackedScene" id=34]
 [ext_resource path="res://QuestSystem/Quests/MQ_01_0090.tscn" type="PackedScene" id=35]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0030.tscn" type="PackedScene" id=36]
+[ext_resource path="res://World/AreaUtils/PlayerBarrier.tscn" type="PackedScene" id=37]
+[ext_resource path="res://Utils/Actions/SpeechAction.tscn" type="PackedScene" id=38]
+[ext_resource path="res://Utils/Actions/TalkQuestAction.tscn" type="PackedScene" id=39]
+[ext_resource path="res://Utils/Overlap/InteractionZone.tscn" type="PackedScene" id=40]
+[ext_resource path="res://Utils/Actions/Actions.tscn" type="PackedScene" id=41]
+[ext_resource path="res://CutScenes/Controllers/CS_01_0040.gd" type="Script" id=42]
+[ext_resource path="res://CutScenes/Controllers/CS_01_0041.gd" type="Script" id=43]
+[ext_resource path="res://Utils/Receivers/QuestGate.gd" type="Script" id=44]
 
 [sub_resource type="AnimationNodeAnimation" id=209]
 animation = "idle_down"
@@ -108,7 +116,14 @@ extents = Vector2( 69.5, 10 )
 
 [sub_resource type="RectangleShape2D" id=5]
 
+[sub_resource type="AnimationNodeStateMachinePlayback" id=224]
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id=225]
+
 [sub_resource type="RectangleShape2D" id=222]
+
+[sub_resource type="RectangleShape2D" id=226]
+extents = Vector2( 30, 20 )
 
 [node name="TinyTown" type="Node2D" groups=["World"]]
 script = ExtResource( 14 )
@@ -168,6 +183,12 @@ position = Vector2( 0, -127 )
 [node name="HutDoor2" parent="YSort/Buildings" instance=ExtResource( 2 )]
 position = Vector2( 219, -75 )
 show_red = false
+
+[node name="TalkQuestAction" parent="YSort/Buildings/HutDoor2/Lock/InteractionZone/Actions" index="1" instance=ExtResource( 39 )]
+quest_reference = ExtResource( 36 )
+npc_id = "dale"
+dialogue = PoolStringArray( "Go away! Can't you see the door is shut for a reason?", "Fine, fine. You want to know what's going on? The whole world is breaking apart, that's what.", "Elder Brynn's been holed up too, but at least she's trying to fix things. Go bother her instead." )
+speaker_name = "Dale"
 
 [node name="Hut3" parent="YSort/Buildings" instance=ExtResource( 1 )]
 position = Vector2( -158, -78 )
@@ -385,55 +406,69 @@ tree_root = SubResource( 221 )
 parameters/playback = SubResource( 2 )
 parameters/idle/blend_position = Vector2( 0.0267112, 0.575966 )
 
-[node name="CompletedQuestAction" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="0" instance=ExtResource( 15 )]
-quest_reference = ExtResource( 13 )
+[node name="TalkQuestAction" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="0" instance=ExtResource( 39 )]
+quest_reference = ExtResource( 36 )
+npc_id = "loni_jaro"
+dialogue = PoolStringArray( "Another stranger. We've had a few wash up recently.", "The tremors started weeks ago. Then the sky cracked open and those things poured out.", "It's getting worse. Elder Brynn might know more, but she's been shut up in her hut for days." )
 speaker_name = "Loni Jaro"
 
-[node name="GiveQuestAction" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="1" instance=ExtResource( 21 )]
+[node name="QuestGate" type="Node" parent="YSort/NPCs/Loni Jaro"]
+script = ExtResource( 44 )
 quest_reference = ExtResource( 22 )
-speaker_name = "Loni Jaro"
-active = false
+show_quest_reference = ExtResource( 28 )
+hide_when_started = true
 
-[node name="CompletedQuestAction2" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="2" instance=ExtResource( 15 )]
-quest_reference = ExtResource( 28 )
-speaker_name = "Loni Jaro"
-
-[node name="CompletedQuestAction3" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="3" instance=ExtResource( 15 )]
-quest_reference = ExtResource( 34 )
-speaker_name = "Loni Jaro"
-
-[node name="GiveQuestAction2" parent="YSort/NPCs/Loni Jaro/InteractionZone/Actions" index="4" instance=ExtResource( 21 )]
-quest_reference = ExtResource( 35 )
-speaker_name = "Loni Jaro"
-active = false
-
-[node name="Dale" parent="YSort/NPCs" instance=ExtResource( 23 )]
-position = Vector2( 219, -80 )
+[node name="Tova" parent="YSort/NPCs" instance=ExtResource( 23 )]
+position = Vector2( -50, 20 )
 is_stationary = true
-skin_tone = 0
-chest_color = 4
+skin_tone = 2
+hair_style = 2
+hair_color = 4
+chest_color = 9
+legs_color = 10
+foot_color = 11
+
+[node name="AnimationTree" parent="YSort/NPCs/Tova" index="8"]
+parameters/playback = SubResource( 224 )
+
+[node name="TalkQuestAction" parent="YSort/NPCs/Tova/InteractionZone/Actions" index="0" instance=ExtResource( 39 )]
+quest_reference = ExtResource( 36 )
+npc_id = "tova"
+dialogue = PoolStringArray( "Did you just come from outside the village? It's not safe out there anymore.", "Creatures roam the paths at night. I won't even go to the well after dark.", "Elder Brynn says it's connected to those weird colored rifts in the air." )
+speaker_name = "Tova"
+
+[node name="QuestGate" type="Node" parent="YSort/NPCs/Tova"]
+script = ExtResource( 44 )
+quest_reference = ExtResource( 22 )
+show_quest_reference = ExtResource( 28 )
+hide_when_started = true
+
+[node name="Pim" parent="YSort/NPCs" instance=ExtResource( 23 )]
+position = Vector2( 150, -30 )
+is_stationary = true
+skin_tone = 1
+hair_style = 0
+hair_color = 2
+chest_color = 3
 legs_color = 12
 foot_color = 11
 
-[node name="AnimationTree" parent="YSort/NPCs/Dale" index="8"]
-parameters/playback = SubResource( 223 )
+[node name="AnimationTree" parent="YSort/NPCs/Pim" index="8"]
+parameters/playback = SubResource( 225 )
 
-[node name="CompletedQuestAction" parent="YSort/NPCs/Dale/InteractionZone/Actions" index="0" instance=ExtResource( 15 )]
+[node name="TalkQuestAction" parent="YSort/NPCs/Pim/InteractionZone/Actions" index="0" instance=ExtResource( 39 )]
+quest_reference = ExtResource( 36 )
+npc_id = "pim"
+dialogue = PoolStringArray( "I keep hearing noises from the old quarry. Like something big moving around down there.", "My cousin went to check it out last week. Haven't heard from him since." )
+speaker_name = "Pim"
+
+[node name="QuestGate" type="Node" parent="YSort/NPCs/Pim"]
+script = ExtResource( 44 )
 quest_reference = ExtResource( 22 )
+show_quest_reference = ExtResource( 28 )
+hide_when_started = true
 
 [node name="Signs" type="YSort" parent="YSort"]
-
-[node name="InformationBoard" parent="YSort/Signs" instance=ExtResource( 12 )]
-position = Vector2( 41, 128 )
-
-[node name="InformationAction" parent="YSort/Signs/InformationBoard/InteractionZone/Actions" index="0"]
-information_array = [ "General Store" ]
-
-[node name="InformationBoard2" parent="YSort/Signs" instance=ExtResource( 12 )]
-position = Vector2( -192, 128 )
-
-[node name="InformationAction" parent="YSort/Signs/InformationBoard2/InteractionZone/Actions" index="0"]
-information_array = [ "Inn" ]
 
 [node name="Forage" type="YSort" parent="YSort"]
 
@@ -449,35 +484,46 @@ forage_item = ExtResource( 27 )
 [node name="FirstForest" parent="SceneLinks" instance=ExtResource( 10 )]
 position = Vector2( -82, 300 )
 destination_reference = "res://World/Above/FirstForest.tscn"
-exit_location = Vector2( 690, -1240 )
+exit_location = Vector2( 690, -1222 )
 
 [node name="CollisionShape2D" parent="SceneLinks/FirstForest" index="0"]
 position = Vector2( -0.5, 0 )
 shape = SubResource( 1 )
 
-[node name="GeneralStore" parent="SceneLinks" instance=ExtResource( 10 )]
+[node name="FinnHouse" parent="SceneLinks" instance=ExtResource( 10 )]
 position = Vector2( 82, 65 )
-destination_reference = "res://World/Above/Houses/TinyTown/GeneralStore.tscn"
+destination_reference = "res://World/Above/Houses/TinyTown/FinnHouse.tscn"
 exit_location = Vector2( 157, 170 )
 
-[node name="CollisionShape2D" parent="SceneLinks/GeneralStore" index="0"]
+[node name="CollisionShape2D" parent="SceneLinks/FinnHouse" index="0"]
 shape = SubResource( 3 )
 
-[node name="Inn" parent="SceneLinks" instance=ExtResource( 10 )]
+[node name="MaesHouse" parent="SceneLinks" instance=ExtResource( 10 )]
 position = Vector2( -238, 64 )
-destination_reference = "res://World/Above/Houses/TinyTown/Inn.tscn"
+destination_reference = "res://World/Above/Houses/TinyTown/MaesHouse.tscn"
 exit_location = Vector2( 157, 170 )
 exit_direction = Vector2( 0, -1 )
 
-[node name="CollisionShape2D" parent="SceneLinks/Inn" index="0"]
+[node name="CollisionShape2D" parent="SceneLinks/MaesHouse" index="0"]
 shape = SubResource( 4 )
 
-[node name="BobsHouse" parent="SceneLinks" instance=ExtResource( 10 )]
+[node name="ElderHutDoor" parent="YSort/Buildings" groups=["Persist"] instance=ExtResource( 2 )]
+position = Vector2( 240, 102 )
+show_red = false
+
+[node name="SpeechAction" parent="YSort/Buildings/ElderHutDoor/Lock/InteractionZone/Actions" index="1" instance=ExtResource( 38 )]
+text_array = PoolStringArray( "I am busy. Do not disturb me right now." )
+
+[node name="RunFunctionReceiver2" parent="YSort/Buildings/ElderHutDoor" instance=ExtResource( 19 )]
+signal_code = "open_elder_hut"
+function = "open_door"
+
+[node name="ElderHut" parent="SceneLinks" instance=ExtResource( 10 )]
 position = Vector2( 238, 64 )
-destination_reference = "res://World/Above/Houses/TinyTown/BobsHouse.tscn"
+destination_reference = "res://World/Above/Houses/TinyTown/ElderHut.tscn"
 exit_location = Vector2( 157, 170 )
 
-[node name="CollisionShape2D" parent="SceneLinks/BobsHouse" index="0"]
+[node name="CollisionShape2D" parent="SceneLinks/ElderHut" index="0"]
 shape = SubResource( 5 )
 
 [node name="JimbosHut" parent="SceneLinks" instance=ExtResource( 10 )]
@@ -510,22 +556,60 @@ script = ExtResource( 18 )
 signal_code = "fabio-interrupts-bob"
 function = "start_cutscene"
 
+[node name="VoidAttack" parent="CutSceneTriggers" instance=ExtResource( 16 )]
+position = Vector2( 238, 110 )
+active = true
+
+[node name="TriggerArea" parent="CutSceneTriggers/VoidAttack" index="0"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="CutSceneTriggers/VoidAttack/TriggerArea" index="0"]
+shape = SubResource( 226 )
+
+[node name="Controller" parent="CutSceneTriggers/VoidAttack/ActorControllers" index="0" instance=ExtResource( 17 )]
+script = ExtResource( 42 )
+
+[node name="RunFunctionReceiver" parent="CutSceneTriggers/VoidAttack" instance=ExtResource( 19 )]
+signal_code = "activate_void_attack"
+function = "trigger"
+
+[node name="BrynnPostCombat" parent="CutSceneTriggers" instance=ExtResource( 16 )]
+position = Vector2( 238, 110 )
+
+[node name="Controller" parent="CutSceneTriggers/BrynnPostCombat/ActorControllers" index="0" instance=ExtResource( 17 )]
+script = ExtResource( 43 )
+
+[node name="RunFunctionReceiver" parent="CutSceneTriggers/BrynnPostCombat" instance=ExtResource( 19 )]
+signal_code = "start_brynn_post_combat"
+function = "start_cutscene"
+
 [editable path="Terrain"]
 [editable path="Camera2D"]
 [editable path="YSort/NPCs/Loni Jaro"]
 [editable path="YSort/NPCs/Loni Jaro/InteractionZone"]
+[editable path="YSort/NPCs/Loni Jaro/InteractionZone/Actions"]
 [editable path="YSort/NPCs/Loni Jaro/PlayerDetectionZone"]
-[editable path="YSort/NPCs/Dale"]
-[editable path="YSort/NPCs/Dale/InteractionZone"]
-[editable path="YSort/NPCs/Dale/PlayerDetectionZone"]
-[editable path="YSort/Signs/InformationBoard"]
-[editable path="YSort/Signs/InformationBoard/InteractionZone"]
-[editable path="YSort/Signs/InformationBoard2"]
-[editable path="YSort/Signs/InformationBoard2/InteractionZone"]
+[editable path="YSort/Buildings/HutDoor2"]
+[editable path="YSort/Buildings/HutDoor2/Lock"]
+[editable path="YSort/Buildings/HutDoor2/Lock/InteractionZone"]
+[editable path="YSort/Buildings/HutDoor2/Lock/InteractionZone/Actions"]
 [editable path="SceneLinks/FirstForest"]
-[editable path="SceneLinks/GeneralStore"]
-[editable path="SceneLinks/Inn"]
-[editable path="SceneLinks/BobsHouse"]
+[editable path="YSort/NPCs/Tova"]
+[editable path="YSort/NPCs/Tova/InteractionZone"]
+[editable path="YSort/NPCs/Tova/InteractionZone/Actions"]
+[editable path="YSort/NPCs/Pim"]
+[editable path="YSort/NPCs/Pim/InteractionZone"]
+[editable path="YSort/NPCs/Pim/InteractionZone/Actions"]
+[editable path="SceneLinks/FinnHouse"]
+[editable path="SceneLinks/MaesHouse"]
+[editable path="YSort/Buildings/ElderHutDoor"]
+[editable path="YSort/Buildings/ElderHutDoor/Lock"]
+[editable path="YSort/Buildings/ElderHutDoor/Lock/InteractionZone"]
+[editable path="YSort/Buildings/ElderHutDoor/Lock/InteractionZone/Actions"]
+[editable path="SceneLinks/ElderHut"]
 [editable path="SceneLinks/JimbosHut"]
 [editable path="CutSceneTriggers/DaleConversation1"]
+[editable path="CutSceneTriggers/VoidAttack"]
+[editable path="CutSceneTriggers/BrynnPostCombat"]
 [editable path="CutSceneTriggers/FABIOChimesIn"]

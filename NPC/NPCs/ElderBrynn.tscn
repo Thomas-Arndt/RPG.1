@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://NPC/NPC.tscn" type="PackedScene" id=2]
+
+[sub_resource type="AnimationNodeStateMachinePlayback" id=1]
+
+[node name="ElderBrynn" instance=ExtResource( 2 )]
+skin_tone = 3
+hair_style = 1
+hair_color = 5
+chest_color = 8
+legs_color = 11
+foot_color = 11
+
+[node name="AnimationTree" parent="." index="8"]
+parameters/playback = SubResource( 1 )
+
+[editable path="InteractionZone"]
+[editable path="PlayerDetectionZone"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=2]
+[gd_scene load_steps=60 format=2]
 
 [ext_resource path="res://Utils/Overlap/SceneLink.tscn" type="PackedScene" id=1]
 [ext_resource path="res://World/Objects/Plants/Shrub.tscn" type="PackedScene" id=2]
@@ -36,6 +36,22 @@
 [ext_resource path="res://World/Objects/Forage/Wood.tres" type="Resource" id=34]
 [ext_resource path="res://World/Objects/Forage/WoodWorld.tres" type="Resource" id=35]
 [ext_resource path="res://World/AreaUtils/ItemsLayer.gd" type="Script" id=36]
+[ext_resource path="res://World/Objects/Buildings/Hut.tscn" type="PackedScene" id=37]
+[ext_resource path="res://World/Objects/Buildings/HutFloor.tscn" type="PackedScene" id=38]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0050.tscn" type="PackedScene" id=39]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0060.tscn" type="PackedScene" id=40]
+[ext_resource path="res://Utils/Actions/SpeechAction.tscn" type="PackedScene" id=41]
+[ext_resource path="res://Utils/Receivers/QuestGate.gd" type="Script" id=42]
+[ext_resource path="res://Enemies/VoidBlob.tscn" type="PackedScene" id=43]
+[ext_resource path="res://World/Objects/Buildings/HutDoor.tscn" type="PackedScene" id=44]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0090.tscn" type="PackedScene" id=45]
+[ext_resource path="res://Utils/Receivers/QuestDoorOpener.gd" type="Script" id=46]
+[ext_resource path="res://CutScenes/Controllers/CS_01_0060.gd" type="Script" id=47]
+[ext_resource path="res://Utils/Receivers/GroupWalkOff.gd" type="Script" id=48]
+[ext_resource path="res://Utils/Overlap/SpawnExclusionZone.tscn" type="PackedScene" id=49]
+
+[sub_resource type="RectangleShape2D" id=13]
+extents = Vector2( 80, 10 )
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=8]
 
@@ -60,6 +76,9 @@ extents = Vector2( 75, 10 )
 [sub_resource type="RectangleShape2D" id=5]
 extents = Vector2( 10, 52.5 )
 
+[sub_resource type="RectangleShape2D" id=11]
+extents = Vector2( 12, 6 )
+
 [sub_resource type="CircleShape2D" id=7]
 radius = 59.0085
 
@@ -83,7 +102,6 @@ tile_data = PoolIntArray( -2555914, 1, 0, -2555913, 1, 1, -2555912, 1, 1, -25559
 [node name="NoCollisionTiles" parent="Terrain" instance=ExtResource( 25 )]
 
 [node name="Camera2D" parent="." instance=ExtResource( 16 )]
-position = Vector2( 0, 0 )
 
 [node name="TopLeft" parent="Camera2D/Limits" index="0"]
 position = Vector2( -309, -1256 )
@@ -818,6 +836,25 @@ position = Vector2( 371, -657 )
 [node name="Shrub26" parent="YSort/Shrubs" instance=ExtResource( 2 )]
 position = Vector2( -178, -721 )
 
+[node name="Buildings" type="YSort" parent="YSort"]
+
+[node name="Hut" parent="YSort/Buildings" instance=ExtResource( 37 )]
+position = Vector2( -43, -518 )
+
+[node name="HutFloor" parent="YSort/Buildings" instance=ExtResource( 38 )]
+position = Vector2( -43, -567 )
+
+[node name="DochteurHutDoor" parent="YSort/Buildings" groups=["Persist"] instance=ExtResource( 44 )]
+position = Vector2( -43, -516 )
+show_red = false
+
+[node name="SpeechAction" parent="YSort/Buildings/DochteurHutDoor/Lock/InteractionZone/Actions" index="1" instance=ExtResource( 41 )]
+text_array = PoolStringArray( "The door is locked. Whoever lives here doesn't seem to want visitors." )
+
+[node name="QuestDoorOpener" type="Node" parent="YSort/Buildings/DochteurHutDoor"]
+script = ExtResource( 46 )
+quest_reference = ExtResource( 45 )
+
 [node name="MobileEnemies" type="YSort" parent="YSort" groups=["Mobs"]]
 
 [node name="SpawnController" parent="YSort/MobileEnemies" instance=ExtResource( 4 )]
@@ -830,7 +867,7 @@ spawn_unit = ExtResource( 13 )
 spawn_quantity = 2
 
 [node name="SpawnController3" parent="YSort/MobileEnemies" instance=ExtResource( 4 )]
-position = Vector2( -59, -520 )
+position = Vector2( 57, -524 )
 spawn_unit = ExtResource( 13 )
 
 [node name="SpawnController4" parent="YSort/MobileEnemies" instance=ExtResource( 4 )]
@@ -847,6 +884,11 @@ position = Vector2( 422, -916 )
 spawn_unit = ExtResource( 13 )
 
 [node name="RandomEncounterController" parent="YSort/MobileEnemies" instance=ExtResource( 26 )]
+
+[node name="MobSpawnExclusion" parent="YSort/MobileEnemies/RandomEncounterController" instance=ExtResource( 49 )]
+position = Vector2( 675, -990 )
+radius = 350.0
+remove_on_quest_delivered = ExtResource( 40 )
 
 [node name="NPCs" type="YSort" parent="YSort"]
 
@@ -885,6 +927,64 @@ speaker_name = "Beckah"
 quest_reference = ExtResource( 21 )
 speaker_name = "Beckah"
 
+[node name="RoadClearingGroup" type="YSort" parent="YSort/NPCs"]
+visible = false
+
+[node name="QuestGate" type="Node" parent="YSort/NPCs/RoadClearingGroup"]
+script = ExtResource( 42 )
+quest_reference = ExtResource( 39 )
+hide_quest_reference = ExtResource( 40 )
+hide_when_delivered = false
+require_started = true
+
+[node name="GroupWalkOff" type="Node" parent="YSort/NPCs/RoadClearingGroup"]
+script = ExtResource( 48 )
+quest_reference = ExtResource( 40 )
+walk_direction = Vector2( 0, -1 )
+walk_distance = 200.0
+walk_duration = 3.0
+
+[node name="Tova" parent="YSort/NPCs/RoadClearingGroup" instance=ExtResource( 17 )]
+position = Vector2( 660, -1172 )
+is_stationary = true
+skin_tone = 2
+hair_style = 2
+hair_color = 4
+chest_color = 9
+legs_color = 10
+foot_color = 11
+
+[node name="AnimationTree" parent="YSort/NPCs/RoadClearingGroup/Tova" index="8"]
+parameters/playback = SubResource( 8 )
+
+[node name="CompletedQuestAction" parent="YSort/NPCs/RoadClearingGroup/Tova/InteractionZone/Actions" index="0" instance=ExtResource( 24 )]
+quest_reference = ExtResource( 40 )
+speaker_name = "Tova"
+
+[node name="InProgressQuestAction" parent="YSort/NPCs/RoadClearingGroup/Tova/InteractionZone/Actions" index="1" instance=ExtResource( 22 )]
+quest_reference = ExtResource( 40 )
+speaker_name = "Tova"
+
+[node name="Pim" parent="YSort/NPCs/RoadClearingGroup" instance=ExtResource( 17 )]
+position = Vector2( 640, -1157 )
+is_stationary = true
+skin_tone = 1
+hair_style = 0
+hair_color = 2
+chest_color = 3
+legs_color = 12
+foot_color = 11
+
+[node name="LoniJaro" parent="YSort/NPCs/RoadClearingGroup" instance=ExtResource( 17 )]
+position = Vector2( 685, -1162 )
+is_stationary = true
+skin_tone = 0
+hair_style = 1
+hair_color = 2
+chest_color = 6
+legs_color = 10
+foot_color = 11
+
 [node name="Signs" type="YSort" parent="YSort"]
 
 [node name="InformationBoard" parent="YSort/Signs" instance=ExtResource( 8 )]
@@ -898,6 +998,12 @@ position = Vector2( 789, 148 )
 
 [node name="InformationAction" parent="YSort/Signs/InformationBoard2/InteractionZone/Actions" index="0"]
 information_array = [ "Bridge Repairs in Progress" ]
+
+[node name="DochteurSign" parent="YSort/Signs" instance=ExtResource( 8 )]
+position = Vector2( -20, -500 )
+
+[node name="InformationAction" parent="YSort/Signs/DochteurSign/InteractionZone/Actions" index="0"]
+information_array = [ "Dr. Dochteur", "Researcher & Naturalist", "Visitors by appointment only." ]
 
 [node name="Forage" type="YSort" parent="YSort"]
 
@@ -1050,6 +1156,14 @@ exit_direction = Vector2( 1, 0 )
 position = Vector2( 0, -0.5 )
 shape = SubResource( 5 )
 
+[node name="HutDochteur" parent="SceneLinks" instance=ExtResource( 1 )]
+position = Vector2( -43, -553 )
+destination_reference = "res://World/Above/Houses/FirstForest/HutDochteur.tscn"
+exit_location = Vector2( 157, 170 )
+
+[node name="CollisionShape2D" parent="SceneLinks/HutDochteur" index="0"]
+shape = SubResource( 11 )
+
 [node name="CutScenes" type="Node2D" parent="."]
 
 [node name="CutSceneTrigger" parent="CutScenes" instance=ExtResource( 5 )]
@@ -1062,10 +1176,24 @@ shape = SubResource( 7 )
 
 [node name="CutSceneController" parent="CutScenes/CutSceneTrigger/ActorControllers" index="0" instance=ExtResource( 12 )]
 script = ExtResource( 19 )
-actor_is_player = true
 monologue = [ "I wouldn't go this way if I were you. It's dangerous..." ]
 speaker = "East Guard"
 
+[node name="RoadCreatures" parent="CutScenes" instance=ExtResource( 5 )]
+position = Vector2( 675, -1212 )
+active = true
+
+[node name="TriggerArea" parent="CutScenes/RoadCreatures" index="0"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="CutScenes/RoadCreatures/TriggerArea" index="0"]
+shape = SubResource( 13 )
+
+[node name="Controller" parent="CutScenes/RoadCreatures/ActorControllers" index="0" instance=ExtResource( 12 )]
+script = ExtResource( 47 )
+
+[editable path="CutScenes/RoadCreatures"]
 [editable path="Terrain"]
 [editable path="Camera2D"]
 [editable path="YSort/NPCs/NPC"]
@@ -1090,4 +1218,14 @@ speaker = "East Guard"
 [editable path="SceneLinks/A2"]
 [editable path="SceneLinks/A6"]
 [editable path="SceneLinks/A11"]
+[editable path="SceneLinks/HutDochteur"]
+[editable path="YSort/NPCs/RoadClearingGroup/Tova"]
+[editable path="YSort/NPCs/RoadClearingGroup/Tova/InteractionZone"]
+[editable path="YSort/NPCs/RoadClearingGroup/Pim"]
+[editable path="YSort/NPCs/RoadClearingGroup/LoniJaro"]
+[editable path="YSort/Signs/DochteurSign"]
+[editable path="YSort/Signs/DochteurSign/InteractionZone"]
+[editable path="YSort/Buildings/DochteurHutDoor"]
+[editable path="YSort/Buildings/DochteurHutDoor/Lock"]
+[editable path="YSort/Buildings/DochteurHutDoor/Lock/InteractionZone"]
 [editable path="CutScenes/CutSceneTrigger"]

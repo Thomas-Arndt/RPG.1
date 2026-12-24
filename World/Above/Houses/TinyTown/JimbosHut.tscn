@@ -16,8 +16,8 @@
 [ext_resource path="res://World/Objects/Furniture/Chairs/ChairRight.tscn" type="PackedScene" id=14]
 [ext_resource path="res://World/Objects/Furniture/Chairs/ChairUp.tscn" type="PackedScene" id=15]
 [ext_resource path="res://World/Objects/Furniture/Shelves2.tscn" type="PackedScene" id=16]
-[ext_resource path="res://Utils/Actions/GiveQuestAction.tscn" type="PackedScene" id=17]
-[ext_resource path="res://QuestSystem/Quests/0060-go-meet-dr.tscn" type="PackedScene" id=18]
+[ext_resource path="res://Utils/Actions/TalkQuestAction.tscn" type="PackedScene" id=17]
+[ext_resource path="res://QuestSystem/Quests/MQ_01_0030.tscn" type="PackedScene" id=18]
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=1]
 
@@ -35,8 +35,10 @@ foot_color = 11
 [node name="AnimationTree" parent="YSort/NPCs/NPC" index="8"]
 parameters/playback = SubResource( 1 )
 
-[node name="GiveQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="0" instance=ExtResource( 17 )]
+[node name="TalkQuestAction" parent="YSort/NPCs/NPC/InteractionZone/Actions" index="0" instance=ExtResource( 17 )]
 quest_reference = ExtResource( 18 )
+npc_id = "jimbo"
+dialogue = PoolStringArray( "You're not from around here, are you? Neither am I, originally.", "I came here to get away from trouble. Trouble followed.", "The ground splits and mends itself. Things come through that shouldn't exist." )
 speaker_name = "Jimbo"
 
 [node name="Bed-Single" parent="YSort/Furniture" index="0" instance=ExtResource( 4 )]
