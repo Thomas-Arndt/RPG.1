@@ -26,7 +26,7 @@ func _ready():
 
 func _is_in_exclusion_zone(pos: Vector2) -> bool:
 	for child in get_children():
-		if child is SpawnExclusionZone:
+		if child is SpawnExclusionZone and child.active:
 			if pos.distance_to(child.global_position) < child.radius:
 				return true
 	return false

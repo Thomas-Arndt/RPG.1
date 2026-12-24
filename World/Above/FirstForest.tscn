@@ -888,7 +888,7 @@ spawn_unit = ExtResource( 13 )
 [node name="MobSpawnExclusion" parent="YSort/MobileEnemies/RandomEncounterController" instance=ExtResource( 49 )]
 position = Vector2( 675, -990 )
 radius = 350.0
-remove_on_quest_delivered = ExtResource( 40 )
+active_during_quest = ExtResource( 40 )
 
 [node name="NPCs" type="YSort" parent="YSort"]
 
