@@ -20,6 +20,8 @@ var is_speaking = false
 var emote = null
 var displacement : Vector2
 var hop_start_pos : Vector2
+var _npc_running : bool = false
+var _camera_runner = null
 
 const exclamation = preload("res://Effects/Emotes/Exclamation.tscn")
 const fabio = preload("res://Player/Fabio.tscn")
@@ -55,7 +57,12 @@ enum {
 	OPEN_PORTAL,
 	CLOSE_PORTAL,
 	TOGGLE_CAMERA_SMOOTHING,
-	SET_CAMERA_POSITION
+	SET_CAMERA_POSITION,
+	NPC_RUN_TO,
+	FACE_DIRECTION,
+	CAMERA_FOLLOW,
+	CAMERA_PAN_TO,
+	CAMERA_RETURN
 }
 
 func _ready():
@@ -180,6 +187,24 @@ func c_toggle_camera_smoothing():
 
 func c_set_camera_position(pos: Vector2):
 	choreography.append({"action": SET_CAMERA_POSITION, "position": pos})
+
+func c_npc_run_to(actor_name: String, dest: Vector2, duration: float):
+	choreography.append({"action": NPC_RUN_TO, "actor": actor_name, "destination": dest, "duration": duration})
+
+func c_face_direction(actor_name: String, direction: Vector2):
+	choreography.append({"action": FACE_DIRECTION, "actor": actor_name, "direction": direction})
+
+func c_camera_follow(actor_name: String):
+	choreography.append({"action": CAMERA_FOLLOW, "actor": actor_name})
+
+func c_camera_pan_to(target: Vector2, duration: float):
+	choreography.append({"action": CAMERA_PAN_TO, "target": target, "duration": duration})
+
+func c_camera_pan_to_actor(actor_name: String, duration: float):
+	choreography.append({"action": CAMERA_PAN_TO, "actor": actor_name, "duration": duration})
+
+func c_camera_return(duration: float = 0.0):
+	choreography.append({"action": CAMERA_RETURN, "duration": duration})
 
 func c_custom(action_name: String, args: Array = []):
 	choreography.append({"action": CUSTOM, "name": action_name, "args": args})
@@ -327,6 +352,19 @@ func _dispatch_dict(step: Dictionary):
 			toggle_camera_smoothing()
 		SET_CAMERA_POSITION:
 			set_camera_position(step["position"])
+		NPC_RUN_TO:
+			npc_run_to(step["destination"], step["duration"])
+		FACE_DIRECTION:
+			face_direction(step["direction"])
+		CAMERA_FOLLOW:
+			camera_follow_actor()
+		CAMERA_PAN_TO:
+			if step.has("target"):
+				camera_pan_to(step["target"], step["duration"])
+			else:
+				camera_pan_to(actor.global_position, step["duration"])
+		CAMERA_RETURN:
+			camera_return(step.get("duration", 0.0))
 
 # --- Actor lifecycle ---
 
@@ -397,6 +435,27 @@ func seek_player(start_position: Vector2, distance: int, duration: float, move_a
 	tween.interpolate_property(actor, "global_position", actor.global_position, destination, duration, Tween.TRANS_LINEAR, Tween.EASE_IN)
 	is_acting = true
 	tween.start()
+
+func npc_run_to(destination: Vector2, duration: float):
+	_npc_running = true
+	var dir = (destination - actor.global_position).normalized()
+	if actor.get("anim_tree"):
+		actor.anim_tree.set("parameters/walk/blend_position", dir)
+	if actor.get("anim_state"):
+		actor.anim_state.travel("walk")
+	if actor.get("anim_player"):
+		actor.anim_player.playback_speed = 1.8
+	tween.interpolate_property(actor, "global_position", actor.global_position, destination, duration, Tween.TRANS_LINEAR, Tween.EASE_IN)
+	is_acting = true
+	tween.start()
+
+func face_direction(direction: Vector2):
+	if actor.get("anim_tree"):
+		actor.anim_tree.set("parameters/idle/blend_position", direction)
+		actor.anim_tree.set("parameters/walk/blend_position", direction)
+	if actor.get("anim_state"):
+		actor.anim_state.travel("idle")
+	run_cut_scene()
 
 # --- Dialogue & Timing ---
 
@@ -494,6 +553,55 @@ func get_camera() -> Camera2D:
 func get_remote_transform() -> RemoteTransform2D:
 	return get_tree().get_nodes_in_group("Player")[0].get_node("RemoteTransform2D")
 
+func _get_camera_runner():
+	if _camera_runner == null:
+		_camera_runner = CameraRunner.new()
+		_camera_runner._camera = get_camera()
+		_camera_runner.global_position = get_camera().get_camera_screen_center()
+		get_tree().get_nodes_in_group("World")[0].add_child(_camera_runner)
+		_camera_runner.connect("pan_completed", self, "_on_camera_pan_completed")
+		get_remote_transform().update_position = false
+	return _camera_runner
+
+func _cleanup_camera_runner():
+	if _camera_runner != null:
+		_camera_runner.release()
+		var player = get_tree().get_nodes_in_group("Player")[0]
+		get_camera().global_position = player.global_position
+		get_remote_transform().update_position = true
+		_camera_runner.queue_free()
+		_camera_runner = null
+
+func camera_follow_actor():
+	var runner = _get_camera_runner()
+	runner.follow(actor)
+	run_cut_scene()
+
+func camera_pan_to(target: Vector2, duration: float):
+	var runner = _get_camera_runner()
+	runner.pan_to(target, duration)
+	is_acting = true
+
+var _camera_returning: bool = false
+
+func camera_return(duration: float = 0.0):
+	var player = get_tree().get_nodes_in_group("Player")[0]
+	if duration > 0.0:
+		_camera_returning = true
+		var runner = _get_camera_runner()
+		runner.pan_to(player.global_position, duration)
+		is_acting = true
+	else:
+		_cleanup_camera_runner()
+		run_cut_scene()
+
+func _on_camera_pan_completed():
+	if _camera_returning:
+		_camera_returning = false
+		_cleanup_camera_runner()
+	is_acting = false
+	run_cut_scene()
+
 func set_displacement(mode, location = Vector2.ZERO):
 	if mode == "set":
 		displacement = (location - (actor.global_position)) * .75
@@ -547,6 +655,7 @@ func close_portal():
 # --- Lifecycle ---
 
 func cut_scene_finished():
+	_cleanup_camera_runner()
 	SaveManager.mark_dirty("scene")
 	SaveManager.mark_dirty("quest_system")
 	emit_signal("finished")
@@ -559,7 +668,13 @@ func release_player():
 
 func _on_Tween_tween_all_completed():
 	if is_acting:
-		if actor != null:
+		if _npc_running and actor != null:
+			if actor.get("anim_player"):
+				actor.anim_player.playback_speed = 1.0
+			if actor.get("anim_state"):
+				actor.anim_state.travel("idle")
+			_npc_running = false
+		elif actor != null:
 			for child in actor.get_children():
 				if child is AnimationPlayer:
 					if not actor == null and actor.anim_player.has_animation("idle"):

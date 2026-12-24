@@ -34,6 +34,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Utils/Actions/CompletedQuestAction.gd"
 }, {
+"base": "Node2D",
+"class": "CameraRunner",
+"language": "GDScript",
+"path": "res://Utils/Camera/CameraRunner.gd"
+}, {
 "base": "StaticBody2D",
 "class": "CropNode",
 "language": "GDScript",
@@ -78,6 +83,11 @@ _global_script_classes=[ {
 "class": "GiveQuestAction",
 "language": "GDScript",
 "path": "res://Utils/Actions/GiveQuestAction.gd"
+}, {
+"base": "Node",
+"class": "GroupWalkOff",
+"language": "GDScript",
+"path": "res://Utils/Receivers/GroupWalkOff.gd"
 }, {
 "base": "Node",
 "class": "HarvestAction",
@@ -194,10 +204,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://QuestSystem/Prerequisites/QuestDeliveredPrerequisite.gd"
 }, {
+"base": "Node",
+"class": "QuestDoorOpener",
+"language": "GDScript",
+"path": "res://Utils/Receivers/QuestDoorOpener.gd"
+}, {
 "base": "QuestObjective",
 "class": "QuestFabricateItemObjective",
 "language": "GDScript",
 "path": "res://QuestSystem/Objectives/QuestFabricateItemObjective.gd"
+}, {
+"base": "Node",
+"class": "QuestGate",
+"language": "GDScript",
+"path": "res://Utils/Receivers/QuestGate.gd"
 }, {
 "base": "QuestObjective",
 "class": "QuestInteractObjective",
@@ -239,6 +259,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://QuestSystem/Objectives/QuestSlayObjective.gd"
 }, {
+"base": "QuestObjective",
+"class": "QuestTalkObjective",
+"language": "GDScript",
+"path": "res://QuestSystem/Objectives/QuestTalkObjective.gd"
+}, {
 "base": "Resource",
 "class": "Recipe",
 "language": "GDScript",
@@ -274,6 +299,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Utils/Controllers/SpawnController.gd"
 }, {
+"base": "Node2D",
+"class": "SpawnExclusionZone",
+"language": "GDScript",
+"path": "res://Utils/Overlap/SpawnExclusionZone.gd"
+}, {
 "base": "Node",
 "class": "SpeechAction",
 "language": "GDScript",
@@ -283,6 +313,11 @@ _global_script_classes=[ {
 "class": "SwordHitBox",
 "language": "GDScript",
 "path": "res://Utils/Hit and Hurt Boxes/SwordHitBox.gd"
+}, {
+"base": "Node",
+"class": "TalkQuestAction",
+"language": "GDScript",
+"path": "res://Utils/Actions/TalkQuestAction.gd"
 }, {
 "base": "Node2D",
 "class": "Trigger",
@@ -329,6 +364,7 @@ _global_script_class_icons={
 "Chest": "",
 "ChestAction": "",
 "CompleteMultipleQuestAction": "",
+"CameraRunner": "",
 "CompletedQuestAction": "",
 "CropNode": "",
 "CutScene": "",
@@ -339,6 +375,7 @@ _global_script_class_icons={
 "ForageNode": "",
 "GiveMultipleQuestAction": "",
 "GiveQuestAction": "",
+"GroupWalkOff": "",
 "HarvestAction": "",
 "HitBox": "",
 "HurtBox": "",
@@ -362,7 +399,9 @@ _global_script_class_icons={
 "QuestCollectItemsObjective": "",
 "QuestDeliverItemObjective": "",
 "QuestDeliveredPrerequisite": "",
+"QuestDoorOpener": "",
 "QuestFabricateItemObjective": "",
+"QuestGate": "",
 "QuestInteractObjective": "",
 "QuestItemPrerequisite": "",
 "QuestItemReward": "",
@@ -371,6 +410,7 @@ _global_script_class_icons={
 "QuestOwnItemObjective": "",
 "QuestPrerequisite": "",
 "QuestSlayObjective": "",
+"QuestTalkObjective": "",
 "Recipe": "",
 "RedBlueSwitchAction": "",
 "RemoveNodeReceiver": "",
@@ -378,8 +418,10 @@ _global_script_class_icons={
 "SceneLink": "",
 "SliderTrap": "",
 "SpawnController": "",
+"SpawnExclusionZone": "",
 "SpeechAction": "",
 "SwordHitBox": "",
+"TalkQuestAction": "",
 "Trigger": "",
 "TriggerFromItemFabricatedReceiver": "",
 "TriggerFromItemReceivedReceiver": "",
