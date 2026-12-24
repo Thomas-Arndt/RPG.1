@@ -16,6 +16,7 @@ func package_choreography():
 
 	c_deliver_quest(preload("res://QuestSystem/Quests/MQ_01_0010.tscn"), "")
 	c_give_quest(preload("res://QuestSystem/Quests/MQ_01_0020.tscn"), "")
+	c_give_quest(preload("res://QuestSystem/Quests/MQ_01_0030.tscn"), "")
 
 	# c_exit("farmer")
 	c_release_player()

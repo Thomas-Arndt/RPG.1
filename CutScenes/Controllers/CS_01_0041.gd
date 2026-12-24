@@ -1,25 +1,42 @@
 extends "res://CutScenes/Controllers/CutSceneController.gd"
 
+const brynn_scene = preload("res://NPC/NPCs/ElderBrynn.tscn")
+const hut_door = Vector2(238, 110)
+const just_outside = Vector2(238, 125)
 
 func package_choreography():
 	var player_pos = get_tree().get_nodes_in_group("Player")[0].global_position
 
 	register_actor("player", {"is_player": true})
-	# TODO: Set reference for resident
-	# register_actor("resident", {"reference": preload("res://NPC/NPCVariants/PLACEHOLDER.tscn")})
-	register_actor("fabio", {"is_fabio": true})
+	register_actor("brynn", {"reference": brynn_scene})
 
 	c_enter("player", player_pos)
-	# TODO: Position resident
-	# c_enter("resident", player_pos + Vector2(20, 0))
-	c_enter("fabio", player_pos + Vector2(40, 10))
+	c_enter("brynn", hut_door)
+	c_custom("DISABLE_COLLISION")
+	c_move_to("brynn", just_outside, 0.5, "walk_down")
+	c_wait(0.3)
 
-	c_dialogue(["Thank you! I don't know what those things are, but at least they're gone now."], "Resident")
-	c_dialogue(["The similarities are statistically significant but I cannot explain why."], "Fabio")
+	c_move_camera("player", just_outside, 0.6)
+	c_wait(0.3)
 
-	c_deliver_quest(preload("res://QuestSystem/Quests/MQ_01_0040.tscn"), "")
+	c_dialogue(["Well done! You've driven them off. Come speak with me inside — we have much to discuss."], "Elder Brynn")
+	c_wait(0.3)
 
-	# c_exit("resident")
-	c_exit("fabio")
+	c_return_camera(0.6)
+	c_custom("RESET_CAMERA")
+	c_move_to("brynn", hut_door, 0.5, "walk_up")
+	c_exit("brynn")
+
 	c_release_player()
 	c_release("player")
+
+func custom_actions(action_name, _args):
+	match action_name:
+		"DISABLE_COLLISION":
+			if actors.has("brynn") and actors["brynn"] != null:
+				actors["brynn"].collision_layer = 0
+				actors["brynn"].collision_mask = 0
+			run_cut_scene()
+		"RESET_CAMERA":
+			set_camera_position(Vector2.ZERO)
+
