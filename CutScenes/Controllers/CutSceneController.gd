@@ -24,6 +24,7 @@ var _npc_running : bool = false
 var _camera_runner = null
 
 const exclamation = preload("res://Effects/Emotes/Exclamation.tscn")
+const question = preload("res://Effects/Emotes/Question.tscn")
 const fabio = preload("res://Player/Fabio.tscn")
 
 onready var tween : Tween = $Tween
@@ -520,7 +521,15 @@ func emote(type, action):
 					emote.queue_free()
 					run_cut_scene()
 		"question":
-			pass
+			if action == "show":
+				emote = question.instance()
+				actor.add_child(emote)
+				emote.position.y -= 32
+				run_cut_scene()
+			elif action == "hide":
+				if emote != null:
+					emote.queue_free()
+					run_cut_scene()
 
 func hop_up(height = 11.0, duration = 0.2):
 	if actor and actor.get("sprite"):

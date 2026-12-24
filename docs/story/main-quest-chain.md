@@ -124,25 +124,12 @@ A subtle narrative thread runs through Acts I-III. Dr. Dochteur casually establi
   - Among the creatures, one is different — slightly larger, slightly more aggressive. A hint of what's to come
   - The road opens. The locals are grateful. The PC presses on
 
-#### MQ_01_0070 — Survival Basics **[Tangent]**
+#### MQ_01_0070 — The Missing Forager **[Tangent]**
 
-**Narrative purpose:** Crafting tutorial integrated into the journey. Fabio provides practical value.
+**Narrative purpose:** A person is in trouble, and the PC is the only one who can help. Tests whether the PC will act despite their stated disinterest. Sets up the gathering/crafting tutorial.
 
-- **Quest flow:** Given by Fabio (crafting tutorial trigger on the road) → Completed when basic items crafted → Auto-deliver (Fabio acknowledges)
-- **Objectives:** Gather materials and craft basic survival items using Fabio
-- **Key beats:**
-  - Between the Farmlands and the doctor's location, the PC needs supplies
-  - Fabio walks the PC through gathering and basic crafting — food, simple tools, a basic weapon upgrade
-  - Fabio apologizes for limited functionality: "My fabrication systems sustained significant damage. I can manage the basics for now. Repairs are ongoing."
-  - The journey takes the PC through increasingly wild territory — abandoned farms, signs of tremor damage, void creature tracks
-  - Environmental storytelling: this crisis has been building for a while
-
-#### MQ_01_0080 — The Missing Forager **[Tangent]**
-
-**Narrative purpose:** A person is in trouble, and the PC is the only one who can help. Tests whether the PC will act despite their stated disinterest.
-
-- **Quest flow:** Given by frantic NPC along the road → Completed when forager rescued and returned → Deliver to frantic NPC
-- **Objectives:** Find and rescue a forager who went missing in the wilds
+- **Quest flow:** Given by frantic NPC along the road → Completed when forager found → Deliver to frantic NPC
+- **Objectives:** Find a forager who went missing in the wilds
 - **Key beats:**
   - Along the road, the PC encounters a frantic NPC — their partner went out foraging and hasn't returned
   - The forager is found trapped or cornered by void creatures in a small cave or ravine
@@ -150,6 +137,22 @@ A subtle narrative thread runs through Acts I-III. Dr. Dochteur casually establi
   - The forager mentions seeing something large moving in the distance — not a blob, something bigger. "It was like looking at a hole in the world."
   - The PC helps them back to safety. The detour cost time but the PC gained information and experience
   - Dialogue choice or Fabio observation: "You didn't have to do that." The PC deflects, but they did it
+
+#### MQ_01_0080 — Roots and Remedies **[Tangent]**
+
+**Narrative purpose:** Gathering tutorial. The rescued forager shares their knowledge of the land's resources. Establishes the recipe system and unlocks crafting.
+
+- **Quest flow:** Given by forager (after rescue, teaches the PC) → Completed when ingredients gathered and potion crafted → Auto-deliver (Fabio acknowledges)
+- **Objectives:** Learn about gathering from the forager, collect herbs, craft a healing potion
+- **Key beats:**
+  - The rescued forager is grateful and wants to repay the PC. They notice the PC is roughed up and offers to show them something useful
+  - The forager explains that the land is full of useful herbs, minerals, and ingredients — different regions have different resources. They point out nearby plants and explain what they're good for
+  - The forager gives the PC one or two recipes — a standard healing potion (stronger than the minor one Fabio starts with) and perhaps a simple restorative
+  - **Crafting unlock:** Fabio chimes in: "I can record that recipe and fabricate these items for you. While my systems are rebuilding, keep an eye out for other recipes that can be learned."
+  - This establishes the dual recipe system: Fabio will progressively restore internal recipes as his systems repair (guaranteed recipes every player gets), but the PC can also learn recipes from people, chests, and shops throughout the world (variable/optional recipes from exploration and side quests)
+  - The crafting menu becomes available for the first time — it was inaccessible before this point
+  - The PC gathers the ingredients the forager pointed out and crafts the healing potion using Fabio, cementing the tutorial
+  - Environmental storytelling: the journey takes the PC through increasingly wild territory — abandoned farms, signs of tremor damage, void creature tracks. This crisis has been building for a while
 
 ### Stage: Meeting the Mentor
 

@@ -6,11 +6,10 @@
 
 [node name="MQ_01_0070" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 3 ) ]
-title = "Survival Basics"
-description = "Gather materials and craft basic survival items using Fabio."
-startText = [ "You'll need supplies for the journey ahead. Let me walk you through some basics." ]
-progressText = [ "Gather materials and craft what Fabio suggests." ]
-auto_deliver = true
+title = "The Missing Forager"
+description = "Find Wren, the missing forager, in the deep woods south of the road."
+startText = [ "A friend of theirs went foraging in the deep woods and hasn't returned. Search the southern forest." ]
+progressText = [ "Look for Wren in the southern part of FirstForest." ]
 quest_id = "MQ_01_0070"
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

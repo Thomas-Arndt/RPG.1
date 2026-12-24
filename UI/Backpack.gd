@@ -54,9 +54,8 @@ func toggle_backpack():
 	tween.start()
 		
 func toggle_crafting_menu():
-	#print(state)
-	#print(crafting)
-	#print("***")
+	if not PlayerStats.crafting_unlocked:
+		return
 	crafting = !crafting
 	if state and not crafting_init:
 		if crafting:

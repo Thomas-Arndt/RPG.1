@@ -6,11 +6,12 @@
 
 [node name="MQ_01_0080" instance=ExtResource( 1 )]
 next_quests = [ ExtResource( 3 ) ]
-title = "The Missing Forager"
-description = "Find and rescue a forager who went missing in the wilds."
-startText = [ "Please! My partner went out foraging and hasn't come back. I'm so worried!" ]
-progressText = [ "Search for the missing forager in the forest." ]
-deliverText = [ "Oh thank you! Thank you so much! They mentioned seeing something large out there... be careful." ]
+title = "Roots and Remedies"
+description = "Learn about gathering from Wren, collect red berries, and craft a Minor Red Potion."
+startText = [ "Wren mentioned the red berries growing nearby can be used to make a healing potion. Gather some and try crafting one." ]
+progressText = [ "Collect red berries and craft a Minor Red Potion using Fabio." ]
+deliverText = [ "My fabrication systems have recorded the recipe. Keep an eye out for other recipes as we travel." ]
+auto_deliver = true
 quest_id = "MQ_01_0080"
 
 [node name="QuestInteractObjective" parent="Objectives" index="0" instance=ExtResource( 2 )]

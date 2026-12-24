@@ -14,6 +14,7 @@ var experience = 0 setget set_experience
 var playerLevel: int = 1 setget set_player_level
 
 var muon_attunement: bool = false setget set_muon_attunement
+var crafting_unlocked: bool = false
 
 func _ready():
 	reset()
@@ -22,6 +23,7 @@ func reset():
 	experience = 0
 	playerLevel = 1
 	muon_attunement = false
+	crafting_unlocked = false
 	set_max_health(10)
 	set_health(10)
 
@@ -83,6 +85,7 @@ func save_stats():
 		"experience" : experience,
 		"playerLevel" : playerLevel,
 		"muon_attunement": muon_attunement,
+		"crafting_unlocked": crafting_unlocked,
 	}
 	SaveManager.safe_write_json(SaveManager.get_save_path(get_name()), node_data)
 
