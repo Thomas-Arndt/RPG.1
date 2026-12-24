@@ -195,6 +195,7 @@ func load_quest_progress():
 				available_quests.remove_child(quest)
 				get_node(node_data["parent"]).add_child(quest)
 				var fabricate_amounts = node_data.get("fabricate_objective_amounts", {})
+				var talk_talked_to = node_data.get("talk_objective_talked_to", {})
 				var completed_objectives = node_data.get("completed_objectives", [])
 				for objective in quest.get_objectives():
 					objective.connect("completed", quest, "_on_Objective_completed")
@@ -203,6 +204,12 @@ func load_quest_progress():
 					elif objective is QuestFabricateItemObjective:
 						if fabricate_amounts.has(objective.get_target_name()):
 							objective.amount = fabricate_amounts[objective.get_target_name()]
+					elif objective is QuestTalkObjective:
+						if talk_talked_to.has(objective.get_name()):
+							objective.talked_to = talk_talked_to[objective.get_name()]
+						if node_data["parent"].ends_with("Active"):
+							if not SignalBus.is_connected("quest_npc_talked", objective, "_on_npc_talked"):
+								SignalBus.connect("quest_npc_talked", objective, "_on_npc_talked")
 					if objective.get_name() in completed_objectives and not objective.completed:
 						objective.completed = true
 				quest.connect("completed", self, "_on_Quest_completed", [quest])

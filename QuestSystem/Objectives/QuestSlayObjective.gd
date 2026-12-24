@@ -3,6 +3,7 @@ class_name QuestSlayObjective
 
 export var amount: int
 export var target_to_slay: PackedScene
+export var completion_signal_code: String = ""
 
 var _target_name : String = ""
 
@@ -23,6 +24,8 @@ func _on_enemy_died(enemy) -> void:
 		SaveManager.mark_dirty("quest_system")
 		if amount == 0 and not completed:
 			finish()
+			if completion_signal_code != "":
+				SignalBus.call_deferred("emit_signal", "run_node_function", completion_signal_code)
 
 func get_target_name() -> String:
 	return _target_name

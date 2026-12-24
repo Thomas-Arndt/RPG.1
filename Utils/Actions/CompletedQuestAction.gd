@@ -46,10 +46,8 @@ func interact() -> void:
 			UI.TextBox.queue_text(quest.deliverText, speaker_name)
 			yield(UI.TextBox, "finished")
 			if (follow_up_quest != null):
-				emit_signal("finished")
 				emit_signal("has_follow_up_quest", follow_up_quest, speaker_name)
-			else:
-				emit_signal("finished")
+			emit_signal("finished")
 
 func hasAllRequiredItems(quest):
 	var objectives = quest.get_objectives()

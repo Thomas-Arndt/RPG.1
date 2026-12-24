@@ -30,7 +30,6 @@ script = ExtResource( 1 )
 script = ExtResource( 2 )
 
 [node name="MQ_01_0010" parent="Available" instance=ExtResource( 16 )]
-startText = [ "*** PROXIMITY ALERT ***", "My emergency sensors detect potentially hostile entities in your vicinity.", "I would recommend protecting yourself with a Survival Knife.", "If you would like, I can fabricate one designed by the exceptional engineers at Fabrio-Tech, Inc.", "Look around and see if you can find some wood and then I'll take it from there." ]
 
 [node name="MQ_01_0020" parent="Available" instance=ExtResource( 3 )]
 

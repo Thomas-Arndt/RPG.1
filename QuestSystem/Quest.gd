@@ -76,12 +76,15 @@ func get_rewards_as_text() -> Array:
 func save() -> Dictionary:
 	var slay_objectives_amounts: Dictionary
 	var fabricate_objective_amounts: Dictionary
+	var talk_objective_talked_to: Dictionary
 	var completed_objectives: Array = []
 	for obj in objectives.get_children():
 		if obj is QuestSlayObjective:
 			slay_objectives_amounts[obj.get_target_name()] = obj.amount
 		elif obj is QuestFabricateItemObjective:
 			fabricate_objective_amounts[obj.get_target_name()] = obj.amount
+		elif obj is QuestTalkObjective:
+			talk_objective_talked_to[obj.get_name()] = obj.talked_to
 		if obj is QuestObjective and obj.completed:
 			completed_objectives.append(obj.get_name())
 	var save_dict = {
@@ -92,6 +95,7 @@ func save() -> Dictionary:
 		"quest_type": quest_type,
 		"slay_objective_amounts": slay_objectives_amounts,
 		"fabricate_objective_amounts": fabricate_objective_amounts,
+		"talk_objective_talked_to": talk_objective_talked_to,
 		"completed_objectives": completed_objectives,
 	}
 	return save_dict

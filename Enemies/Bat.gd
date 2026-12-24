@@ -106,6 +106,7 @@ func seek_player():
 
 func _on_Stats_no_health():
 	emit_signal("died", self)
+	SignalBus.emit_signal("enemy_died", self)
 	PlayerStats.change_experience(_experience_reward)
 	SignalBus.emit_signal("drop_item", global_position, [[1, 0.8], [0, 0.1], [2, 0.1]], null, null, Inventory.ItemResources.MUON_PEARL)
 	queue_free()

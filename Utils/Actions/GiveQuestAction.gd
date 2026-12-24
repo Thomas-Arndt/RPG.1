@@ -36,7 +36,7 @@ func interact() -> void:
 		QuestSystem.start(quest)
 		UI.TextBox.queue_text(quest.startText, speaker_name)
 		yield(UI.TextBox, "finished")
-		emit_signal("finished")	
+	emit_signal("finished")
 
 func restore(data: Dictionary) -> void:
 	active = data.get("active", active)

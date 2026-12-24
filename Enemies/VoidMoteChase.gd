@@ -71,6 +71,7 @@ func _on_Tween_tween_all_completed():
 
 func _on_Stats_no_health():
 	emit_signal("died", self)
+	SignalBus.emit_signal("enemy_died", self)
 	destroy()
 
 func destroy():

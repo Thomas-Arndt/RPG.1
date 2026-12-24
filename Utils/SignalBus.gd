@@ -29,6 +29,8 @@ signal drop_item(loc, quantity, direction, distance, item)
 
 #QuestObjectives
 signal item_fabricated(item)
+signal quest_npc_talked(quest_id, npc_id)
+signal enemy_died(enemy)
 
 #QuestSystem
 signal quest_available(quest)
