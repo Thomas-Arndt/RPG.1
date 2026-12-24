@@ -24,9 +24,19 @@ func _ready():
 	print(self.name)
 	timer.start(rand_range(5, 15))
 
+func _is_in_exclusion_zone(pos: Vector2) -> bool:
+	for child in get_children():
+		if child is SpawnExclusionZone:
+			if pos.distance_to(child.global_position) < child.radius:
+				return true
+	return false
+
 func _on_Timer_timeout():
 	var interval = 5.0
 	var player = get_tree().get_nodes_in_group("Player")[0]
+	if _is_in_exclusion_zone(player.global_position):
+		timer.start(interval)
+		return
 	if player.is_running() and spawned_mobs == 0:
 
 		hop_controller.package_choreography()
